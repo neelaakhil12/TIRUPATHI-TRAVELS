@@ -1,379 +1,218 @@
 /* ==========================================================================
-   TIRUPATI BALAJI TOURS & TRAVELS — Clean URL Router & Dropdown Sub-Pages
+   TIRUPATI BALAJI TOURS & TRAVELS — Complete 137-Page Clean URL Router
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '918688624758';
+  const CATALOG = window.TIRUPATI_CATALOG;
+  const ALL_PAGES = CATALOG.ALL_PAGES;
+  const G = CATALOG.GROUPS;
 
-  const MAIN_ROUTES = {
-    '/home': 'Tirupati Balaji Tours & Travels | Divine Tirupati Darshan & Taxi Services',
-    '/taxi-services': 'Taxi Services in Tirupati | Tirupati Balaji Tours & Travels',
-    '/tour-packages': 'Temple Tour Packages | Tirupati Balaji Tours & Travels',
-    '/destinations': 'Popular Pilgrimage Destinations | Tirupati Balaji Tours & Travels',
-    '/darshan-guide': 'Tirupati Balaji Darshan Guide | Tirupati Balaji Tours & Travels',
-    '/about-us': 'About Us | Tirupati Balaji Tours & Travels',
-    '/blog': 'Pilgrimage Travel Blog | Tirupati Balaji Tours & Travels',
-    '/contact': 'Contact Us | Tirupati Balaji Tours & Travels'
+  // Backward-compatible route aliases
+  const ALIASES = {
+    '/': '/home',
+    '/index.html': '/home',
+    '/contact': '/contact-us',
+    '/taxi-services': '/services',
+    '/tour-packages': '/all-trips-packages',
+    '/darshan-guide': '/tirumala'
   };
 
-  const SUB_PAGES = {
-    '/taxi-services/local-taxi': {
-      parent: '/taxi-services',
-      parentLabel: 'Taxi Services',
-      title: 'Local Tirupati Taxi',
-      subtitle: 'Comfortable AC cabs for Tirupati local temples, Tirumala Ghat Road drops, hotels, railway station & city sightseeing.',
-      price: '₹1,800',
-      priceNote: 'starts for 8 Hrs / 80 Km (Sedan AC)',
-      image: 'assets/pkg-tirupati.jpg',
-      highlightsTitle: 'Local Sightseeing Highlights',
-      highlights: [
-        'Covers Sri Padmavathi Ammavari Temple (Tiruchanoor), Govindaraja Swamy & ISKCON Temple',
-        'Includes Kapila Theertham, Srinivasa Mangapuram & Vakulamatha Temple options',
-        'Clean AC Sedan, Ertiga, Innova Crysta & Tempo Traveller available 24/7',
-        'Courteous local drivers fluent in Telugu, Tamil, Kannada, Hindi & English',
-        'Zero hidden charges — transparent driver batta and parking info upfront'
-      ],
-      tableTitle: 'Local Tirupati Taxi Packages',
-      tableHeaders: ['Vehicle Type', 'Seating', 'Half Day (4h/40km)', 'Full Day (8h/80km)'],
-      tableRows: [
-        ['Sedan (Dzire / Etios)', '4 Seater', '₹1,200', '₹1,800'],
-        ['Maruti Ertiga', '6 Seater', '₹1,600', '₹2,400'],
-        ['Toyota Innova Crysta', '7 Seater', '₹2,000', '₹3,000'],
-        ['Tempo Traveller', '12 – 16 Seater', '₹3,200', '₹4,500']
-      ],
-      related: [
-        { label: 'Outstation Taxi', route: '/taxi-services/outstation-taxi' },
-        { label: 'Tirupati Airport Transfer', route: '/taxi-services/airport-transfer' },
-        { label: 'Fleet & Tariff', route: '/taxi-services/fleet-tariff' }
-      ]
+  // ==================== BUILD MEGA DROPDOWNS FROM CATALOG ====================
+  function buildMegaMenu(containerId, columns) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = `<div class="mega-grid">${columns
+      .map(
+        (col) => `
+      <div class="mega-col">
+        <h4>${col.title}</h4>
+        ${col.items.map((item) => `<a href="${item.slug}" data-route="${item.slug}">${item.name}</a>`).join('')}
+        ${col.more ? `<a href="${col.more.slug}" data-route="${col.more.slug}" class="mega-view-all">${col.more.label} →</a>` : ''}
+      </div>`
+      )
+      .join('')}</div>`;
+  }
+
+  buildMegaMenu('megaTaxiServices', [
+    {
+      title: 'Taxi & Vehicle Rental (8)',
+      items: G.TAXI_RENTALS.map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
     },
-    '/taxi-services/outstation-taxi': {
-      parent: '/taxi-services',
-      parentLabel: 'Taxi Services',
-      title: 'Outstation Taxi from Tirupati',
-      subtitle: 'Safe, punctual one-way and round-trip AC cabs from Tirupati to Chennai, Bangalore, Vellore, Arunachalam, Hyderabad & Kanchipuram.',
-      price: '₹12/km',
-      priceNote: 'transparent per-km outstation tariff',
-      image: 'assets/pkg-arunachalam.jpg',
-      highlightsTitle: 'Why Book Outstation Cabs With Us',
-      highlights: [
-        'Popular routes: Tirupati ↔ Chennai, Bangalore, Vellore, Arunachalam, Kanchipuram & Pondicherry',
-        'Experienced highway & temple-route drivers for smooth family and senior-citizen travel',
-        'Well-serviced AC vehicles with ample luggage carrier space',
-        'Flexible pickup times from Tirupati Railway Station, Bus Stand, Airport or Hotels',
-        '24/7 live support desk throughout your multi-day pilgrimage'
-      ],
-      tableTitle: 'Outstation Per-Km Tariff',
-      tableHeaders: ['Vehicle', 'Seating', 'Rate / Km', 'Driver Batta / Day'],
-      tableRows: [
-        ['Sedan AC', '4 Seater', '₹12 / km', '₹400'],
-        ['Ertiga AC', '6 Seater', '₹16 / km', '₹500'],
-        ['Innova Crysta AC', '7 Seater', '₹19 / km', '₹500'],
-        ['Tempo Traveller AC', '12 – 16 Seater', '₹26 / km', '₹700']
-      ],
-      related: [
-        { label: 'Local Tirupati Taxi', route: '/taxi-services/local-taxi' },
-        { label: 'Tirupati Airport Transfer', route: '/taxi-services/airport-transfer' },
-        { label: 'Fleet & Tariff', route: '/taxi-services/fleet-tariff' }
-      ]
+    {
+      title: 'Tirupati Cab Routes (12)',
+      items: G.CAB_ROUTES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      more: { label: 'All 12 Cab Routes', slug: '/services' }
     },
-    '/taxi-services/airport-transfer': {
-      parent: '/taxi-services',
-      parentLabel: 'Taxi Services',
-      title: 'Tirupati Airport Transfer (Renigunta - TIR)',
-      subtitle: 'On-time Tirupati Airport pickups & drops directly to Tirupati City Hotels, Tirumala Hills, Sri Kalahasti & Vellore.',
-      price: '₹1,100',
-      priceNote: 'flat fare Airport to Tirupati City (Sedan AC)',
-      image: 'assets/hero-tirupati.jpg',
-      highlightsTitle: 'Airport Transfer Features',
-      highlights: [
-        'Flight-status tracking — your driver waits even if your flight is delayed',
-        'Direct Airport to Tirumala Balaji Hills drop via Alipiri Ghat Road (~60 mins)',
-        'Direct Airport to Tirupati City Hotels pickup/drop (~25 mins)',
-        'Meet & Greet placard pickup right outside Renigunta Arrival Gate',
-        'Instant driver name, vehicle number & phone shared via WhatsApp'
-      ],
-      tableTitle: 'Tirupati Airport Fixed Transfer Fares',
-      tableHeaders: ['Route', 'Sedan (4S)', 'Ertiga (6S)', 'Innova Crysta (7S)'],
-      tableRows: [
-        ['Airport ↔ Tirupati City', '₹1,100', '₹1,500', '₹1,900'],
-        ['Airport ↔ Tirumala Hills', '₹1,900', '₹2,500', '₹3,000'],
-        ['Airport ↔ Sri Kalahasti', '₹1,400', '₹1,900', '₹2,300'],
-        ['Airport ↔ Vellore / Sripuram', '₹3,200', '₹4,200', '₹5,000']
-      ],
-      related: [
-        { label: 'Local Tirupati Taxi', route: '/taxi-services/local-taxi' },
-        { label: 'Outstation Taxi', route: '/taxi-services/outstation-taxi' },
-        { label: 'Fleet & Tariff', route: '/taxi-services/fleet-tariff' }
-      ]
-    },
-    '/taxi-services/fleet-tariff': {
-      parent: '/taxi-services',
-      parentLabel: 'Taxi Services',
-      title: 'Our Fleet & Transparent Tariff',
-      subtitle: 'Choose from our well-maintained, sanitized AC fleet for solo devotees, families, and large pilgrimage groups.',
-      price: '₹12/km',
-      priceNote: 'all vehicles sanitized & GPS tracked',
-      image: 'assets/car-innova.jpg',
-      highlightsTitle: 'Fleet Quality Standards',
-      highlights: [
-        'Sedan (Swift Dzire / Toyota Etios) — Ideal for couples & small families (up to 4 passengers)',
-        'Maruti Ertiga — Comfortable 6-seater MPV for medium family pilgrimages',
-        'Toyota Innova Crysta — Premium 7-seater with captain seats & extra legroom for long tours',
-        'Tempo Traveller (12–16 Seater) — Push-back seats, full AC & music system for large groups',
-        'All vehicles carry valid Andhra Pradesh & Tamil Nadu interstate permits'
-      ],
-      tableTitle: 'Complete Vehicle Comparison',
-      tableHeaders: ['Vehicle', 'Capacity', 'AC & Comfort', 'Starting Fare'],
-      tableRows: [
-        ['Sedan', '4 Passengers + 2 Bags', 'Full AC', '₹12 / km'],
-        ['Ertiga', '6 Passengers + 3 Bags', 'Dual AC', '₹16 / km'],
-        ['Innova Crysta', '7 Passengers + 4 Bags', 'Premium Dual AC', '₹19 / km'],
-        ['Tempo Traveller', '12 – 16 Passengers', 'Luxury Push-back AC', '₹26 / km']
-      ],
-      related: [
-        { label: 'Local Tirupati Taxi', route: '/taxi-services/local-taxi' },
-        { label: 'Outstation Taxi', route: '/taxi-services/outstation-taxi' },
-        { label: 'Tirupati Airport Transfer', route: '/taxi-services/airport-transfer' }
-      ]
-    },
-    '/tour-packages/tirupati-darshan': {
-      parent: '/tour-packages',
-      parentLabel: 'Tour Packages',
-      title: 'Tirupati Darshan Tour (1 Day)',
-      subtitle: 'Our Bestseller 1-Day Private Taxi pilgrimage covering Tirumala Sri Venkateswara Swamy & sacred Tirupati local temples.',
-      price: '₹3,500',
-      priceNote: '1 Day • Private AC Taxi',
-      image: 'assets/pkg-tirupati.jpg',
-      highlightsTitle: '1-Day Itinerary & Inclusions',
-      highlights: [
-        'Pickup from Tirupati Railway Station, Bus Stand, Airport or Hotel',
-        'Drive up Tirumala Hills & drop at nearest Darshan Reporting Complex',
-        'Visit Sri Varaha Swamy Temple & Tirumala local viewpoints (time permitting)',
-        'Return downhill to visit Sri Padmavathi Ammavari Temple (Tiruchanoor)',
-        'Optional stop at Govindaraja Swamy, Kapila Theertham & ISKCON Temple',
-        'Includes Private AC Vehicle, Fuel, Driver Batta & Tirumala Ghat Permit'
-      ],
-      tableTitle: 'Package Pricing by Vehicle',
-      tableHeaders: ['Vehicle', 'Max Passengers', 'Duration', 'Package Price'],
-      tableRows: [
-        ['Sedan AC', '4 Passengers', '1 Day', '₹3,500'],
-        ['Ertiga AC', '6 Passengers', '1 Day', '₹4,500'],
-        ['Innova Crysta AC', '7 Passengers', '1 Day', '₹5,500'],
-        ['Tempo Traveller', '12 – 16 Passengers', '1 Day', '₹8,500']
-      ],
-      related: [
-        { label: 'Arunachalam Tour', route: '/tour-packages/arunachalam' },
-        { label: 'Golden Temple (Sripuram)', route: '/tour-packages/golden-temple' },
-        { label: 'Pancha Linga Tour', route: '/tour-packages/pancha-linga' }
-      ]
-    },
-    '/tour-packages/arunachalam': {
-      parent: '/tour-packages',
-      parentLabel: 'Tour Packages',
-      title: 'Arunachalam Tour (Tiruvannamalai)',
-      subtitle: 'Sacred 1-Day pilgrimage from Tirupati to Arunachaleswarar Temple, Agni Lingam & Sri Ramana Maharshi Ashram.',
-      price: '₹7,000',
-      priceNote: '1 Day • Private AC Taxi (Round Trip)',
-      image: 'assets/pkg-arunachalam.jpg',
-      highlightsTitle: 'Tour Itinerary & Highlights',
-      highlights: [
-        'Early morning 5:00 AM pickup from Tirupati for a relaxed, unhurried drive',
-        'Darshan at Sri Arunachaleswarar (Annamalaiyar) Temple, Tiruvannamalai',
-        'Peaceful visit to Sri Ramana Maharshi Ashram & Yogi Ramsuratkumar Ashram',
-        'Optional Girivalam sacred hill circumambulation drive covering Ashta Lingams',
-        'Special Pournami Full-Moon night-return packages also available'
-      ],
-      tableTitle: 'Arunachalam Package Tariff',
-      tableHeaders: ['Vehicle', 'Max Passengers', 'Trip Type', 'Package Price'],
-      tableRows: [
-        ['Sedan AC', '4 Passengers', '1 Day Round Trip', '₹7,000'],
-        ['Ertiga AC', '6 Passengers', '1 Day Round Trip', '₹8,800'],
-        ['Innova Crysta AC', '7 Passengers', '1 Day Round Trip', '₹10,500'],
-        ['Tempo Traveller', '12 – 16 Passengers', '1 Day Round Trip', '₹15,000']
-      ],
-      related: [
-        { label: 'Tirupati Darshan Tour', route: '/tour-packages/tirupati-darshan' },
-        { label: 'Golden Temple (Sripuram)', route: '/tour-packages/golden-temple' },
-        { label: 'Pancha Linga Tour', route: '/tour-packages/pancha-linga' }
-      ]
-    },
-    '/tour-packages/golden-temple': {
-      parent: '/tour-packages',
-      parentLabel: 'Tour Packages',
-      title: 'Golden Temple Tour (Sripuram, Vellore)',
-      subtitle: 'Experience the radiant Sri Lakshmi Narayani Golden Temple in Vellore combined with Kanipakam Vinayaka Swamy.',
-      price: '₹5,000',
-      priceNote: '1 Day • Private AC Taxi',
-      image: 'assets/pkg-golden-temple.jpg',
-      highlightsTitle: 'Tour Itinerary & Highlights',
-      highlights: [
-        'Pickup from Tirupati & morning visit to Kanipakam Swayambhu Vinayaka Temple',
-        'Scenic drive to Vellore Sripuram Golden Temple (covered in pure gold leaf)',
-        'Walk along the tranquil star-shaped spiritual pathway for Mahalakshmi Darshan',
-        'Optional evening visit to Vellore Fort & Jalakandeswarar Temple',
-        'Comfortable evening drop back at your Tirupati hotel or railway station'
-      ],
-      tableTitle: 'Golden Temple Package Tariff',
-      tableHeaders: ['Vehicle', 'Max Passengers', 'Duration', 'Package Price'],
-      tableRows: [
-        ['Sedan AC', '4 Passengers', '1 Day', '₹5,000'],
-        ['Ertiga AC', '6 Passengers', '1 Day', '₹6,200'],
-        ['Innova Crysta AC', '7 Passengers', '1 Day', '₹7,500'],
-        ['Tempo Traveller', '12 – 16 Passengers', '1 Day', '₹11,500']
-      ],
-      related: [
-        { label: 'Tirupati Darshan Tour', route: '/tour-packages/tirupati-darshan' },
-        { label: 'Arunachalam Tour', route: '/tour-packages/arunachalam' },
-        { label: 'Pancha Linga Tour', route: '/tour-packages/pancha-linga' }
-      ]
-    },
-    '/tour-packages/pancha-linga': {
-      parent: '/tour-packages',
-      parentLabel: 'Tour Packages',
-      title: 'Pancha Linga Tour (3 Days)',
-      subtitle: 'Complete 3-Day Pancha Bhoota Stalam Shiva Pilgrimage covering Air, Earth, Fire, Space & Water elemental temples.',
-      price: '₹19,500',
-      priceNote: '3 Days • Private AC Taxi',
-      image: 'assets/pkg-pancha-linga.jpg',
-      highlightsTitle: '3-Day Sacred Itinerary',
-      highlights: [
-        'Day 1: Sri Kalahasti (Vayu / Air Lingam) → Kanchipuram Ekambareswarar (Prithvi / Earth Lingam)',
-        'Day 2: Tiruvannamalai Arunachaleswarar (Agni / Fire Lingam) → Chidambaram Natarajar (Akasha / Space)',
-        'Day 3: Trichy Jambukeswarar Thiruvanaikaval (Appu / Water Lingam) → Return to Tirupati',
-        'Private AC cab with experienced multi-day pilgrimage driver throughout all 3 days',
-        'Hotel recommendations & customizable stopovers at Srirangam or Vellore Golden Temple'
-      ],
-      tableTitle: '3-Day Pancha Linga Tariff',
-      tableHeaders: ['Vehicle', 'Max Passengers', 'Duration', 'Package Price'],
-      tableRows: [
-        ['Sedan AC', '4 Passengers', '3 Days', '₹19,500'],
-        ['Ertiga AC', '6 Passengers', '3 Days', '₹24,500'],
-        ['Innova Crysta AC', '7 Passengers', '3 Days', '₹28,500'],
-        ['Tempo Traveller', '12 – 16 Passengers', '3 Days', '₹39,000']
-      ],
-      related: [
-        { label: 'Tirupati Darshan Tour', route: '/tour-packages/tirupati-darshan' },
-        { label: 'Arunachalam Tour', route: '/tour-packages/arunachalam' },
-        { label: 'Golden Temple (Sripuram)', route: '/tour-packages/golden-temple' }
-      ]
-    },
-    '/darshan-guide/special-entry-darshan': {
-      parent: '/darshan-guide',
-      parentLabel: 'Darshan Guide',
-      title: '₹300 Special Entry Darshan (SED) Guide',
-      subtitle: 'Step-by-step pilgrimage information for TTD ₹300 Special Entry Darshan tickets, reporting time & Tirumala cab drop.',
-      price: '₹3,500',
-      priceNote: 'Tirupati Darshan Taxi Package',
-      image: 'assets/pkg-tirupati.jpg',
-      highlightsTitle: '₹300 Special Entry Darshan Essentials',
-      highlights: [
-        'Booking Window: Official TTD portal releases ₹300 SED slots around the 24th of each month (3 months ahead)',
-        'Reporting Point: ATC Circle / Vaikuntam Queue Complex entry as printed on your ticket',
-        'Average Darshan Duration: 2 to 3 hours depending on weekday or weekend crowd',
-        'Prasadam: Each ₹300 ticket includes 1 free Srivari Laddu (extra laddus available at counters)',
-        'Carry original Aadhaar / Passport matching your booked ticket details'
-      ],
-      tableTitle: 'Recommended Travel Timing',
-      tableHeaders: ['Darshan Slot', 'Leave Tirupati City', 'Reach Tirumala', 'Approx. Completion'],
-      tableRows: [
-        ['9:00 AM Slot', '6:30 AM', '7:30 AM', '11:30 AM'],
-        ['12:00 PM Slot', '9:30 AM', '10:30 AM', '2:30 PM'],
-        ['3:00 PM Slot', '12:30 PM', '1:30 PM', '5:30 PM'],
-        ['6:00 PM Slot', '3:30 PM', '4:30 PM', '8:30 PM']
-      ],
-      related: [
-        { label: 'VIP Break / Srivani Darshan', route: '/darshan-guide/vip-break-darshan' },
-        { label: 'Temple Timings & Dress Code', route: '/darshan-guide/timings-dress-code' },
-        { label: 'Tirupati Darshan Tour Package', route: '/tour-packages/tirupati-darshan' }
-      ]
-    },
-    '/darshan-guide/vip-break-darshan': {
-      parent: '/darshan-guide',
-      parentLabel: 'Darshan Guide',
-      title: 'VIP Break / Srivani Trust Darshan Guide',
-      subtitle: 'Complete travel & timing guide for Srivani Trust VIP Break Darshan at Tirumala Sri Venkateswara Swamy Temple.',
-      price: '₹3,500',
-      priceNote: 'Early-Morning VIP Pickup Taxi Package',
-      image: 'assets/hero-tirupati.jpg',
-      highlightsTitle: 'Srivani VIP Break Darshan Details',
-      highlights: [
-        'Srivani Trust Donation: ₹10,000 official TTD donation + ₹500 VIP Break Darshan ticket per pilgrim',
-        'Offline counter also available at Tirupati Airport & Tirumala JEO Office (subject to daily quota)',
-        'Close-up peaceful darshan with minimal waiting time (typically 45–90 minutes)',
-        'We arrange dedicated early-morning Tirupati Airport / Hotel pickups to match reporting time',
-        'Strict traditional Indian dress code is mandatory for VIP Break Darshan'
-      ],
-      tableTitle: 'VIP Break Darshan Travel Checklist',
-      tableHeaders: ['Item', 'Requirement'],
-      tableRows: [
-        ['ID Proof', 'Original Aadhaar Card / Passport (Mandatory)'],
-        ['Dress Code (Men)', 'Dhoti & Shirt or Kurta & Pyjama'],
-        ['Dress Code (Women)', 'Saree, Half-Saree or Salwar Kameez with Dupatta'],
-        ['Electronics', 'Deposit mobile phones & smartwatches at TTD counter']
-      ],
-      related: [
-        { label: '₹300 Special Entry Darshan', route: '/darshan-guide/special-entry-darshan' },
-        { label: 'Temple Timings & Dress Code', route: '/darshan-guide/timings-dress-code' },
-        { label: 'Tirupati Airport Transfer', route: '/taxi-services/airport-transfer' }
-      ]
-    },
-    '/darshan-guide/timings-dress-code': {
-      parent: '/darshan-guide',
-      parentLabel: 'Darshan Guide',
-      title: 'Tirumala Temple Timings & Dress Code',
-      subtitle: 'Daily Tirumala Ghat Road hours, Srivari Temple seva schedule, and mandatory traditional dress code guidelines.',
-      price: '24/7',
-      priceNote: 'Tirupati Taxi Desk Open All Days',
-      image: 'assets/pkg-tirupati.jpg',
-      highlightsTitle: 'Dress Code & Ghat Road Rules',
-      highlights: [
-        'Men Dress Code: White Dhoti / Pancha with Shirt or Kurta & Pyjama (No jeans, shorts or T-shirts)',
-        'Women Dress Code: Saree, Half-Saree, or Chudidar / Salwar Kameez with Dupatta',
-        'Alipiri Ghat Road (Uphill) & Downhill Road: Open 3:00 AM to 12:00 Midnight daily',
-        'Minimum drive time enforced by TTD: 28 minutes uphill, 40 minutes downhill for safety',
-        'Footwear & mobile phones are not permitted inside Mada Streets & Queue Complex'
-      ],
-      tableTitle: 'Daily Tirumala Temple Timings',
-      tableHeaders: ['Seva / Activity', 'Approx. Timings'],
-      tableRows: [
-        ['Suprabhatam Seva', '3:00 AM – 3:30 AM'],
-        ['Thomala & Archana Seva', '3:30 AM – 5:30 AM'],
-        ['VIP Break Darshan', '8:00 AM – 10:30 AM'],
-        ['Sarva & Special Entry Darshan', '6:30 AM – 11:30 PM (with short breaks)'],
-        ['Ekantha Seva (Temple Closing)', '1:00 AM – 1:30 AM']
-      ],
-      related: [
-        { label: '₹300 Special Entry Darshan', route: '/darshan-guide/special-entry-darshan' },
-        { label: 'VIP Break / Srivani Darshan', route: '/darshan-guide/vip-break-darshan' },
-        { label: 'Book Tirupati Darshan Tour', route: '/tour-packages/tirupati-darshan' }
-      ]
+    {
+      title: 'Service Packages (10)',
+      items: G.SERVICE_PACKAGES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      more: { label: 'All Services & Guides', slug: '/services' }
     }
-  };
+  ]);
 
+  buildMegaMenu('megaTourPackages', [
+    {
+      title: 'Popular Temple Tours (26)',
+      items: G.TOUR_PACKAGES.slice(0, 9).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      more: { label: 'View All 26 Packages', slug: '/all-trips-packages' }
+    },
+    {
+      title: 'City to Tirupati (16)',
+      items: G.CITY_TO_TIRUPATI.slice(0, 9).map((x) => ({ name: `${x.city} to Tirupati`, slug: `/${x.city.toLowerCase()}-to-tirupati` })),
+      more: { label: 'All 16 Cities', slug: '/all-trips-packages' }
+    },
+    {
+      title: 'Package Categories (6)',
+      items: G.LISTING_CATEGORIES.map((x) => ({ name: x.name, slug: x.slug }))
+    }
+  ]);
+
+  buildMegaMenu('megaDestinations', [
+    {
+      title: 'Andhra & Tamil Nadu',
+      items: G.DESTINATIONS.slice(0, 10).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+    },
+    {
+      title: 'South India & Kerala',
+      items: G.DESTINATIONS.slice(10, 20).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      more: { label: 'All 20 Destinations', slug: '/all-destinations' }
+    }
+  ]);
+
+  buildMegaMenu('megaDarshan', [
+    {
+      title: 'Free & Privilege Darshans',
+      items: G.DARSHAN_INFO.slice(0, 9).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+    },
+    {
+      title: 'Special Darshans & Sevas',
+      items: G.DARSHAN_INFO.slice(9, 18).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+    }
+  ]);
+
+  // ==================== HUB & DETAIL PAGE RENDERERS ====================
   const pageViews = document.querySelectorAll('.page-view[data-page]');
   const subPageView = document.getElementById('subPageView');
   const desktopNavLinks = document.querySelectorAll('.desktop-nav .nav-link[data-route]');
-  const dropdownLinks = document.querySelectorAll('.dropdown-menu a[data-route]');
   const bottomNavLinks = document.querySelectorAll('.mobile-bottom-nav .bottom-nav-item[data-route]');
 
-  function normalizeRoute(pathname) {
-    let clean = (pathname || '/home').toLowerCase().replace(/\/+$/, '');
-    if (!clean || clean === '/' || clean === '/index.html') return '/home';
-    if (MAIN_ROUTES[clean] || SUB_PAGES[clean]) return clean;
-    return '/home';
+  function renderHubGroup(title, items) {
+    return `
+      <div class="hub-group-block">
+        <h2 class="hub-group-title">${title} <span class="hub-count-pill">${items.length} Pages</span></h2>
+        <div class="hub-cards-grid">
+          ${items
+            .map((item) => {
+              const slug = item.slug || CATALOG.slugify(item.name);
+              const metaLeft = item.price || item.dist || item.days || item.tag || 'View Page';
+              return `
+                <a href="${slug}" data-route="${slug}" class="hub-link-card" data-search-text="${(item.name + ' ' + slug).toLowerCase()}">
+                  <h3>${item.name}</h3>
+                  <div class="hub-link-meta">
+                    <span class="hub-link-price">${metaLeft}</span>
+                    <span class="hub-link-arrow">Open →</span>
+                  </div>
+                </a>`;
+            })
+            .join('')}
+        </div>
+      </div>`;
   }
 
-  function renderSubPageContent(route, data) {
-    const tableHeadersHtml = data.tableHeaders.map((h) => `<th>${h}</th>`).join('');
-    const tableRowsHtml = data.tableRows
+  function renderHubPage(pageObj) {
+    let groupsHtml = '';
+    const slug = pageObj.slug;
+
+    if (slug === '/services') {
+      groupsHtml =
+        renderHubGroup('Taxi & Vehicle Rental', G.TAXI_RENTALS) +
+        renderHubGroup('Tirupati Cab Routes', G.CAB_ROUTES) +
+        renderHubGroup('Service Packages', G.SERVICE_PACKAGES) +
+        renderHubGroup('Tirupati Local & SEO Guides', G.SEO_PAGES);
+    } else if (slug === '/destinations' || slug === '/all-destinations') {
+      groupsHtml =
+        renderHubGroup('All 20 Pilgrimage & Sightseeing Destinations', G.DESTINATIONS) +
+        renderHubGroup('Direct Cab Routes from Tirupati', G.CAB_ROUTES);
+    } else if (
+      slug === '/all-trips-packages' ||
+      slug === '/temple-tour-packages' ||
+      slug === '/beach-packages' ||
+      slug === '/heritage-tour-packages' ||
+      slug === '/all-activities'
+    ) {
+      let filteredTours = G.TOUR_PACKAGES;
+      if (slug === '/beach-packages') {
+        filteredTours = G.TOUR_PACKAGES.filter((p) => /pondicherry|mahabalipuram|south india|tamil nadu/i.test(p.name));
+      } else if (slug === '/heritage-tour-packages') {
+        filteredTours = G.TOUR_PACKAGES.filter((p) => /kanchipuram|mahabalipuram|madurai|tamil nadu|south india|pancha/i.test(p.name));
+      }
+      groupsHtml =
+        renderHubGroup(`${pageObj.title}`, filteredTours) +
+        renderHubGroup('City to Tirupati Packages', G.CITY_TO_TIRUPATI.map((c) => ({ name: `${c.city} to Tirupati`, slug: `/${c.city.toLowerCase()}-to-tirupati`, price: c.price }))) +
+        renderHubGroup('Service Packages', G.SERVICE_PACKAGES) +
+        renderHubGroup('Browse by Category', G.LISTING_CATEGORIES);
+    } else if (slug === '/tirumala') {
+      groupsHtml =
+        renderHubGroup('Tirumala & Darshan Info Guide (18 Pages)', G.DARSHAN_INFO) +
+        renderHubGroup('Popular Tirupati Darshan Packages', G.TOUR_PACKAGES.slice(0, 6));
+    } else if (slug === '/blog') {
+      groupsHtml =
+        renderHubGroup('Latest Travel & Pilgrimage Blog Posts', G.BLOG_POSTS) +
+        renderHubGroup('Tirumala Darshan Guides', G.DARSHAN_INFO.slice(0, 8)) +
+        renderHubGroup('Tirupati Travel Guides', G.SEO_PAGES);
+    }
+
+    subPageView.innerHTML = `
+      <section class="inner-page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="/home" data-route="/home">Home</a>
+            <span>/</span>
+            <strong>${pageObj.title}</strong>
+          </div>
+          <h1>${pageObj.title}</h1>
+          <p>${pageObj.subtitle || 'Browse all dedicated pages — click any card to open its full clean-URL page with fares, itinerary & instant booking.'}</p>
+        </div>
+      </section>
+      <section class="inner-section">
+        <div class="container">
+          <div class="hub-search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="hubFilterInput" placeholder="Search routes, temples, packages or darshan guides..." />
+          </div>
+          ${groupsHtml}
+        </div>
+      </section>
+    `;
+
+    const searchInput = document.getElementById('hubFilterInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        subPageView.querySelectorAll('.hub-link-card').forEach((card) => {
+          const text = card.getAttribute('data-search-text') || '';
+          card.style.display = !q || text.includes(q) ? '' : 'none';
+        });
+      });
+    }
+  }
+
+  function renderDetailPage(data) {
+    const tableHeadersHtml = (data.tableHeaders || []).map((h) => `<th>${h}</th>`).join('');
+    const tableRowsHtml = (data.tableRows || [])
       .map((row) => `<tr>${row.map((cell, i) => `<td>${i === row.length - 1 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>`)
       .join('');
-    const highlightsHtml = data.highlights
+    const highlightsHtml = (data.highlights || [])
       .map((item) => `<li><i class="fa-solid fa-circle-check"></i><span>${item}</span></li>`)
       .join('');
-    const relatedHtml = data.related
-      .map((r) => `<a href="${r.route}" data-route="${r.route}"><span>${r.label}</span><i class="fa-solid fa-arrow-right"></i></a>`)
+
+    // Build 5 smart related pages from the same category
+    const sameCat = Object.values(ALL_PAGES)
+      .filter((p) => p.category === data.category && p.slug !== data.slug)
+      .slice(0, 5);
+    const relatedHtml = sameCat
+      .map((r) => `<a href="${r.slug}" data-route="${r.slug}"><span>${r.name}</span><i class="fa-solid fa-arrow-right"></i></a>`)
       .join('');
 
     subPageView.innerHTML = `
@@ -382,9 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="breadcrumb">
             <a href="/home" data-route="/home">Home</a>
             <span>/</span>
-            <a href="${data.parent}" data-route="${data.parent}">${data.parentLabel}</a>
-            <span>/</span>
-            <strong>${data.title}</strong>
+            ${data.parent && data.parent !== '/home' ? `<a href="${data.parent}" data-route="${data.parent}">${data.parentLabel}</a><span>/</span>` : ''}
+            <strong>${data.name}</strong>
           </div>
           <h1>${data.title}</h1>
           <p>${data.subtitle}</p>
@@ -395,31 +233,35 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="container subpage-grid">
           <div>
             <div class="subpage-card">
-              <img src="${data.image}" alt="${data.title}" class="subpage-hero-img" />
-              <h2>${data.highlightsTitle}</h2>
+              <img src="${data.image || 'assets/hero-tirupati.jpg'}" alt="${data.title}" class="subpage-hero-img" />
+              <h2>${data.highlightsTitle || 'Overview & Highlights'}</h2>
               <ul class="subpage-list">${highlightsHtml}</ul>
             </div>
 
-            <div class="subpage-card">
-              <h2>${data.tableTitle}</h2>
-              <div style="overflow-x:auto;">
-                <table class="tariff-table">
-                  <thead><tr>${tableHeadersHtml}</tr></thead>
-                  <tbody>${tableRowsHtml}</tbody>
-                </table>
-              </div>
-            </div>
+            ${
+              tableRowsHtml
+                ? `<div class="subpage-card">
+                    <h2>${data.tableTitle || 'Tariff & Details'}</h2>
+                    <div style="overflow-x:auto;">
+                      <table class="tariff-table">
+                        <thead><tr>${tableHeadersHtml}</tr></thead>
+                        <tbody>${tableRowsHtml}</tbody>
+                      </table>
+                    </div>
+                  </div>`
+                : ''
+            }
           </div>
 
           <aside class="subpage-sticky-box">
             <span class="modal-badge"><i class="fa-solid fa-om"></i> Instant WhatsApp Confirmation</span>
-            <h3 style="font-family:'Montserrat',sans-serif;color:var(--navy);font-size:1.2rem;margin-top:4px;">${data.title}</h3>
+            <h3 style="font-family:'Montserrat',sans-serif;color:var(--navy);font-size:1.18rem;margin-top:4px;">${data.name}</h3>
             <div class="subpage-price-tag">
-              <strong>${data.price}</strong>
-              <span>${data.priceNote}</span>
+              <strong>${data.price || 'Best Quote'}</strong>
+              <span>${data.priceNote || '24/7 Support'}</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:10px;">
-              <button type="button" class="btn btn-orange btn-block" data-book-package="${data.title}" data-package-price="${data.price}">
+              <button type="button" class="btn btn-orange btn-block" data-book-package="${data.title}" data-package-price="${data.price || 'Best Fare'}">
                 <i class="fa-regular fa-calendar-check"></i> Book Now
               </button>
               <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Namaste! I would like details and booking for ' + data.title)}" target="_blank" rel="noopener" class="btn btn-green btn-block">
@@ -429,18 +271,50 @@ document.addEventListener('DOMContentLoaded', () => {
                 <i class="fa-solid fa-phone"></i> Call +91 86886 24758
               </a>
             </div>
-            <div class="related-links-box">
-              <h4>Explore Related Pages</h4>
-              ${relatedHtml}
-            </div>
+            ${
+              relatedHtml
+                ? `<div class="related-links-box">
+                    <h4>More in ${data.category}</h4>
+                    ${relatedHtml}
+                  </div>`
+                : ''
+            }
           </aside>
         </div>
       </section>
     `;
   }
 
+  // ==================== CLEAN URL ROUTER ====================
+  function normalizeRoute(pathname) {
+    let clean = (pathname || '/home').toLowerCase().replace(/\/+$/, '') || '/home';
+    if (ALIASES[clean]) clean = ALIASES[clean];
+    return ALL_PAGES[clean] ? clean : '/home';
+  }
+
+  function getActiveTopNav(pageObj) {
+    const s = pageObj.slug;
+    if (s === '/home') return '/home';
+    if (s === '/about-us') return '/about-us';
+    if (s === '/contact-us') return '/contact-us';
+    if (s === '/blog' || pageObj.category === 'Blog') return '/blog';
+    if (s === '/tirumala' || pageObj.category === 'Tirumala & Darshan Info') return '/tirumala';
+    if (s === '/destinations' || s === '/all-destinations' || pageObj.category === 'Destinations') return '/destinations';
+    if (
+      s === '/services' ||
+      pageObj.category === 'Tirupati Cab Routes' ||
+      pageObj.category === 'Taxi & Vehicle Rental' ||
+      pageObj.category === 'Service Packages' ||
+      pageObj.category === 'Tirupati Travel Guides'
+    ) {
+      return '/services';
+    }
+    return '/all-trips-packages';
+  }
+
   function renderRoute(route, { push = false, replace = false } = {}) {
     const target = normalizeRoute(route);
+    const pageObj = ALL_PAGES[target];
 
     const currentFull = window.location.pathname + window.location.hash;
     if (push && currentFull !== target) {
@@ -449,70 +323,57 @@ document.addEventListener('DOMContentLoaded', () => {
       window.history.replaceState({ route: target }, '', target);
     }
 
-    const subData = SUB_PAGES[target];
+    const staticViews = ['/home', '/about-us', '/contact-us'];
+    const isStatic = staticViews.includes(target);
 
     pageViews.forEach((view) => {
-      const pageKey = view.getAttribute('data-page');
-      const isMatch = subData ? pageKey === '__subpage__' : pageKey === target;
-      view.hidden = !isMatch;
-      view.classList.toggle('active', isMatch);
+      const key = view.getAttribute('data-page');
+      const show = isStatic ? key === target : key === '__subpage__';
+      view.hidden = !show;
+      view.classList.toggle('active', show);
     });
 
-    if (subData) {
-      renderSubPageContent(target, subData);
-      document.title = `${subData.title} | Tirupati Balaji Tours & Travels`;
-    } else {
-      document.title = MAIN_ROUTES[target] || MAIN_ROUTES['/home'];
+    if (!isStatic) {
+      if (pageObj.type && pageObj.type.startsWith('hub-')) {
+        renderHubPage(pageObj);
+      } else {
+        renderDetailPage(pageObj);
+      }
     }
 
-    const activeTopRoute = subData ? subData.parent : target;
+    document.title = `${pageObj.title} | Tirupati Balaji Tours & Travels`;
 
+    const activeNav = getActiveTopNav(pageObj);
     desktopNavLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-route') === activeTopRoute);
+      link.classList.toggle('active', link.getAttribute('data-route') === activeNav);
     });
-
-    dropdownLinks.forEach((link) => {
-      link.classList.toggle('active-sub', link.getAttribute('data-route') === target);
-    });
-
     bottomNavLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-route') === activeTopRoute);
+      link.classList.toggle('active', link.getAttribute('data-route') === activeNav);
     });
 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  // Initial load: '/' -> '/home'
+  // Initial load
   renderRoute(window.location.pathname, { replace: true });
 
   window.addEventListener('popstate', () => {
     renderRoute(window.location.pathname, { replace: false });
   });
 
-  // Delegated click handler for ALL clean route links, dropdown items, and dynamic Book buttons
+  // Global delegated click handler
   document.addEventListener('click', (e) => {
     const routeLink = e.target.closest('a[data-route]');
     if (routeLink && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
       e.preventDefault();
       const route = routeLink.getAttribute('data-route');
-      const prefillTrip = routeLink.getAttribute('data-prefill-trip');
-
-      // Immediately close any open desktop dropdown cleanly
       const parentDropdown = routeLink.closest('.has-dropdown');
       if (parentDropdown) {
         parentDropdown.classList.add('dropdown-closing');
         setTimeout(() => parentDropdown.classList.remove('dropdown-closing'), 260);
       }
-
       closeDrawer();
       renderRoute(route, { push: true });
-
-      if (prefillTrip) {
-        const homeSelect = document.getElementById('tripType');
-        const taxiSelect = document.getElementById('taxiPageTripType');
-        if (homeSelect) homeSelect.value = prefillTrip;
-        if (taxiSelect) taxiSelect.value = prefillTrip;
-      }
       return;
     }
 
@@ -648,29 +509,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Home & Taxi Services search forms
-  function wireTaxiSearchForm(formId, tripId, pickupId, destId, dateId) {
-    const form = document.getElementById(formId);
-    if (!form) return;
-    form.addEventListener('submit', (e) => {
+  const taxiSearchForm = document.getElementById('taxiSearchForm');
+  if (taxiSearchForm) {
+    taxiSearchForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const tripType = document.getElementById(tripId).value;
-      const pickup = document.getElementById(pickupId).value.trim() || 'Tirupati';
-      const dest = document.getElementById(destId).value.trim();
-      const date = document.getElementById(dateId).value;
+      const tripType = document.getElementById('tripType').value;
+      const pickup = document.getElementById('pickupLocation').value.trim() || 'Tirupati';
+      const dest = document.getElementById('destination').value.trim();
+      const date = document.getElementById('travelDate').value;
 
       openBookingModal({
         title: 'Get Best Fare Quote',
         subtitle: `${tripType}: ${pickup} → ${dest}`,
         service: `${tripType} (${pickup} to ${dest})`,
-        date: date,
+        date,
         notes: `Pickup: ${pickup}, Destination: ${dest}`
       });
     });
   }
-
-  wireTaxiSearchForm('taxiSearchForm', 'tripType', 'pickupLocation', 'destination', 'travelDate');
-  wireTaxiSearchForm('taxiPageSearchForm', 'taxiPageTripType', 'taxiPagePickup', 'taxiPageDest', 'taxiPageDate');
 
   if (modalBookingForm) {
     modalBookingForm.addEventListener('submit', (e) => {
@@ -701,24 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==================== TOUR PACKAGES PAGE FILTERS ====================
-  const filterPills = document.querySelectorAll('#packageFilterBar .filter-pill');
-  const allPackageCards = document.querySelectorAll('#allPackagesGrid .package-card');
-
-  filterPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      filterPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      const filter = pill.getAttribute('data-filter');
-
-      allPackageCards.forEach((card) => {
-        const cats = (card.getAttribute('data-category') || '').split(' ');
-        card.style.display = filter === 'all' || cats.includes(filter) ? '' : 'none';
-      });
-    });
-  });
-
-  // ==================== CONTACT PAGE FORM ====================
+  // Contact page form
   const contactPageForm = document.getElementById('contactPageForm');
   const contactFormStatus = document.getElementById('contactFormStatus');
   if (contactPageForm) {
@@ -746,10 +585,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==================== MOBILE CAROUSEL DOTS SYNC ====================
+  // Mobile carousel dots
   const carousel = document.getElementById('packagesCarousel');
   const dots = document.querySelectorAll('#packageDots .dot');
-
   if (carousel && dots.length) {
     dots.forEach((dot, idx) => {
       dot.addEventListener('click', () => {

@@ -79,41 +79,29 @@
         </span>
       </a>
 
-      <!-- Desktop Floating Pill Navigation (Clean URLs, Zero Hash) -->
+      <!-- Desktop Floating Pill Navigation (Clean URLs, All 137 Pages Accessible) -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-list">
           <li><a href="/home" data-route="/home" class="nav-link active">Home</a></li>
           <li class="has-dropdown">
-            <a href="/taxi-services" data-route="/taxi-services" class="nav-link">Taxi Services <i class="fa-solid fa-chevron-down"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="/taxi-services/local-taxi" data-route="/taxi-services/local-taxi">Local Tirupati Taxi</a></li>
-              <li><a href="/taxi-services/outstation-taxi" data-route="/taxi-services/outstation-taxi">Outstation Taxi</a></li>
-              <li><a href="/taxi-services/airport-transfer" data-route="/taxi-services/airport-transfer">Tirupati Airport Transfer</a></li>
-              <li><a href="/taxi-services/fleet-tariff" data-route="/taxi-services/fleet-tariff">Fleet &amp; Tariff</a></li>
-            </ul>
+            <a href="/services" data-route="/services" class="nav-link">Taxi Services <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu" id="megaTaxiServices"></div>
           </li>
           <li class="has-dropdown">
-            <a href="/tour-packages" data-route="/tour-packages" class="nav-link">Tour Packages <i class="fa-solid fa-chevron-down"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="/tour-packages" data-route="/tour-packages">All Temple Tour Packages</a></li>
-              <li><a href="/tour-packages/tirupati-darshan" data-route="/tour-packages/tirupati-darshan">Tirupati Darshan Tour</a></li>
-              <li><a href="/tour-packages/arunachalam" data-route="/tour-packages/arunachalam">Arunachalam Tour</a></li>
-              <li><a href="/tour-packages/golden-temple" data-route="/tour-packages/golden-temple">Golden Temple (Sripuram)</a></li>
-              <li><a href="/tour-packages/pancha-linga" data-route="/tour-packages/pancha-linga">Pancha Linga Tour</a></li>
-            </ul>
+            <a href="/all-trips-packages" data-route="/all-trips-packages" class="nav-link">Tour Packages <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu" id="megaTourPackages"></div>
           </li>
-          <li><a href="/destinations" data-route="/destinations" class="nav-link">Destinations</a></li>
           <li class="has-dropdown">
-            <a href="/darshan-guide" data-route="/darshan-guide" class="nav-link">Darshan Guide <i class="fa-solid fa-chevron-down"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="/darshan-guide/special-entry-darshan" data-route="/darshan-guide/special-entry-darshan">₹300 Special Entry Darshan</a></li>
-              <li><a href="/darshan-guide/vip-break-darshan" data-route="/darshan-guide/vip-break-darshan">VIP Break / Srivani Darshan</a></li>
-              <li><a href="/darshan-guide/timings-dress-code" data-route="/darshan-guide/timings-dress-code">Temple Timings &amp; Dress Code</a></li>
-            </ul>
+            <a href="/destinations" data-route="/destinations" class="nav-link">Destinations <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu mega-two-col" id="megaDestinations"></div>
+          </li>
+          <li class="has-dropdown">
+            <a href="/tirumala" data-route="/tirumala" class="nav-link">Darshan Guide <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu mega-menu mega-two-col" id="megaDarshan"></div>
           </li>
           <li><a href="/about-us" data-route="/about-us" class="nav-link">About Us</a></li>
           <li><a href="/blog" data-route="/blog" class="nav-link">Blog</a></li>
-          <li><a href="/contact" data-route="/contact" class="nav-link">Contact</a></li>
+          <li><a href="/contact-us" data-route="/contact-us" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
@@ -149,13 +137,16 @@
     </div>
     <ul class="mobile-drawer-links">
       <li><a href="/home" data-route="/home"><i class="fa-solid fa-house"></i> Home</a></li>
-      <li><a href="/taxi-services" data-route="/taxi-services"><i class="fa-solid fa-taxi"></i> Taxi Services</a></li>
-      <li><a href="/tour-packages" data-route="/tour-packages"><i class="fa-solid fa-gopuram"></i> Tour Packages</a></li>
-      <li><a href="/destinations" data-route="/destinations"><i class="fa-solid fa-map-location-dot"></i> Destinations</a></li>
-      <li><a href="/darshan-guide" data-route="/darshan-guide"><i class="fa-solid fa-om"></i> Darshan Guide</a></li>
+      <li><a href="/services" data-route="/services"><i class="fa-solid fa-taxi"></i> Services &amp; Cab Routes</a></li>
+      <li><a href="/all-trips-packages" data-route="/all-trips-packages"><i class="fa-solid fa-gopuram"></i> All Tour Packages</a></li>
+      <li><a href="/destinations" data-route="/destinations"><i class="fa-solid fa-map-location-dot"></i> Destinations (20)</a></li>
+      <li><a href="/tirumala" data-route="/tirumala"><i class="fa-solid fa-om"></i> Tirumala &amp; Darshan Guide</a></li>
       <li><a href="/about-us" data-route="/about-us"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
       <li><a href="/blog" data-route="/blog"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
-      <li><a href="/contact" data-route="/contact"><i class="fa-solid fa-phone-volume"></i> Contact Us</a></li>
+      <li><a href="/contact-us" data-route="/contact-us"><i class="fa-solid fa-phone-volume"></i> Contact Us</a></li>
+      <li><a href="/privacy-policy" data-route="/privacy-policy"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+      <li><a href="/refund-and-cancellation-policy" data-route="/refund-and-cancellation-policy"><i class="fa-solid fa-rotate-left"></i> Refund Policy</a></li>
+      <li><a href="/terms-and-conditions" data-route="/terms-and-conditions"><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</a></li>
     </ul>
     <div class="mobile-drawer-footer">
       <a href="tel:+918688624758" class="btn btn-green btn-block"><i class="fa-solid fa-phone"></i> Call +91 86886 24758</a>
@@ -185,11 +176,11 @@
             Comfortable Taxi Rides, Customized Tour Packages &amp; Hassle-Free Darshan to Tirupati and Other Famous Temples.
           </p>
           <div class="hero-actions">
-            <a href="/tour-packages" data-route="/tour-packages" class="btn btn-orange btn-lg">
+            <a href="/all-trips-packages" data-route="/all-trips-packages" class="btn btn-orange btn-lg">
               <span>Explore Packages</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="/taxi-services" data-route="/taxi-services" class="btn btn-green btn-lg">
+            <a href="/services" data-route="/services" class="btn btn-green btn-lg">
               <i class="fa-solid fa-taxi"></i>
               <span>Book a Taxi</span>
             </a>
@@ -199,19 +190,19 @@
         <div class="hero-car-showcase" aria-hidden="true"></div>
 
         <aside class="hero-service-card" aria-label="Quick Services">
-          <a href="/darshan-guide" data-route="/darshan-guide" class="hero-service-item">
+          <a href="/balaji-darshan-packages" data-route="/balaji-darshan-packages" class="hero-service-item">
             <span class="service-icon-box"><i class="fa-solid fa-gopuram"></i></span>
             <span class="service-label">Tirupati Darshan Packages</span>
           </a>
-          <a href="/tour-packages" data-route="/tour-packages" class="hero-service-item">
+          <a href="/temple-tour-packages" data-route="/temple-tour-packages" class="hero-service-item">
             <span class="service-icon-box"><i class="fa-solid fa-landmark-dome"></i></span>
             <span class="service-label">Temple Tour Packages</span>
           </a>
-          <a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Airport Transfer" class="hero-service-item">
+          <a href="/tirupati-airport-taxi" data-route="/tirupati-airport-taxi" class="hero-service-item">
             <span class="service-icon-box"><i class="fa-solid fa-plane-departure"></i></span>
             <span class="service-label">Airport Transfers</span>
           </a>
-          <a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Outstation Trip" class="hero-service-item">
+          <a href="/outstation-taxi" data-route="/outstation-taxi" class="hero-service-item">
             <span class="service-icon-box"><i class="fa-solid fa-taxi"></i></span>
             <span class="service-label">Local &amp; Outstation Taxi</span>
           </a>
@@ -245,23 +236,23 @@
     <section class="mobile-quick-strip" aria-label="Quick Mobile Services">
       <div class="container">
         <div class="mobile-quick-grid">
-          <a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Local Trip" class="mq-card">
+          <a href="/taxi-in-tirupati" data-route="/taxi-in-tirupati" class="mq-card">
             <span class="mq-icon"><i class="fa-solid fa-taxi"></i></span>
             <span class="mq-label">Taxi</span>
           </a>
-          <a href="/tour-packages" data-route="/tour-packages" class="mq-card">
+          <a href="/all-trips-packages" data-route="/all-trips-packages" class="mq-card">
             <span class="mq-icon"><i class="fa-solid fa-gopuram"></i></span>
             <span class="mq-label">Tour Packages</span>
           </a>
-          <a href="/darshan-guide" data-route="/darshan-guide" class="mq-card">
+          <a href="/tirumala" data-route="/tirumala" class="mq-card">
             <span class="mq-icon"><i class="fa-solid fa-om"></i></span>
             <span class="mq-label">Darshan</span>
           </a>
-          <a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Airport Transfer" class="mq-card">
+          <a href="/tirupati-airport-taxi" data-route="/tirupati-airport-taxi" class="mq-card">
             <span class="mq-icon"><i class="fa-solid fa-plane-departure"></i></span>
             <span class="mq-label">Airport</span>
           </a>
-          <a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Outstation Trip" class="mq-card">
+          <a href="/outstation-taxi" data-route="/outstation-taxi" class="mq-card">
             <span class="mq-icon"><i class="fa-solid fa-location-dot"></i></span>
             <span class="mq-label">Outstation</span>
           </a>
@@ -499,7 +490,7 @@
         </div>
 
         <div class="view-all-wrap">
-          <a href="/tour-packages" data-route="/tour-packages" class="btn btn-outline-warm">
+          <a href="/all-trips-packages" data-route="/all-trips-packages" class="btn btn-outline-warm">
             <span>View All Tour Packages</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -1142,9 +1133,9 @@
   </main>
 
   <!-- =========================================================================
-       PAGE 8: CONTACT US (/contact)
+       PAGE 8: CONTACT US (/contact-us)
        ========================================================================= -->
-  <main class="page-view" data-page="/contact" hidden>
+  <main class="page-view" data-page="/contact-us" hidden>
     <section class="inner-page-banner">
       <div class="container">
         <div class="breadcrumb"><a href="/home" data-route="/home">Home</a> <span>/</span> <strong>Contact</strong></div>
@@ -1277,27 +1268,36 @@
           <li><a href="/home" data-route="/home">Home</a></li>
           <li><a href="/about-us" data-route="/about-us">About Us</a></li>
           <li><a href="/blog" data-route="/blog">Blog</a></li>
-          <li><a href="/contact" data-route="/contact">Contact</a></li>
+          <li><a href="/contact-us" data-route="/contact-us">Contact Us</a></li>
+          <li><a href="/privacy-policy" data-route="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/refund-and-cancellation-policy" data-route="/refund-and-cancellation-policy">Refund Policy</a></li>
+          <li><a href="/terms-and-conditions" data-route="/terms-and-conditions">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h3>Our Services</h3>
         <ul>
-          <li><a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Local Trip">Local Taxi</a></li>
-          <li><a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Outstation Trip">Outstation Taxi</a></li>
-          <li><a href="/taxi-services" data-route="/taxi-services" data-prefill-trip="Airport Transfer">Airport Transfers</a></li>
-          <li><a href="/tour-packages" data-route="/tour-packages">Tour Packages</a></li>
+          <li><a href="/taxi-in-tirupati" data-route="/taxi-in-tirupati">Taxi in Tirupati</a></li>
+          <li><a href="/outstation-taxi" data-route="/outstation-taxi">Outstation Taxi</a></li>
+          <li><a href="/tirupati-airport-taxi" data-route="/tirupati-airport-taxi">Tirupati Airport Taxi</a></li>
+          <li><a href="/tempo-traveller-rental" data-route="/tempo-traveller-rental">Tempo Traveller Rental</a></li>
+          <li><a href="/urbania-traveller-rental" data-route="/urbania-traveller-rental">Urbania Rental</a></li>
+          <li><a href="/bus-rental" data-route="/bus-rental">Bus Rental</a></li>
+          <li><a href="/all-trips-packages" data-route="/all-trips-packages">All Tour Packages</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h3>Popular Destinations</h3>
         <ul>
-          <li><a href="/destinations" data-route="/destinations">Tirupati</a></li>
-          <li><a href="/destinations" data-route="/destinations">Arunachalam</a></li>
-          <li><a href="/destinations" data-route="/destinations">Sripuram</a></li>
-          <li><a href="/destinations" data-route="/destinations">Pancha Linga</a></li>
+          <li><a href="/tirupati" data-route="/tirupati">Tirupati</a></li>
+          <li><a href="/tirumala" data-route="/tirumala">Tirumala</a></li>
+          <li><a href="/arunachalam" data-route="/arunachalam">Arunachalam</a></li>
+          <li><a href="/golden-temple-vellore" data-route="/golden-temple-vellore">Golden Temple, Vellore</a></li>
+          <li><a href="/pancha-linga-tour" data-route="/pancha-linga-tour">Pancha Linga Tour</a></li>
+          <li><a href="/srikalahasti" data-route="/srikalahasti">Srikalahasti</a></li>
+          <li><a href="/all-destinations" data-route="/all-destinations">All 20 Destinations →</a></li>
         </ul>
       </div>
 
@@ -1343,15 +1343,15 @@
       <i class="fa-solid fa-house"></i>
       <span>Home</span>
     </a>
-    <a href="/taxi-services" data-route="/taxi-services" class="bottom-nav-item">
+    <a href="/services" data-route="/services" class="bottom-nav-item">
       <i class="fa-solid fa-taxi"></i>
       <span>Taxi</span>
     </a>
-    <a href="/tour-packages" data-route="/tour-packages" class="bottom-nav-item">
+    <a href="/all-trips-packages" data-route="/all-trips-packages" class="bottom-nav-item">
       <i class="fa-solid fa-gopuram"></i>
       <span>Packages</span>
     </a>
-    <a href="/darshan-guide" data-route="/darshan-guide" class="bottom-nav-item">
+    <a href="/tirumala" data-route="/tirumala" class="bottom-nav-item">
       <i class="fa-solid fa-om"></i>
       <span>Darshan</span>
     </a>
@@ -1429,6 +1429,7 @@
     </div>
   </div>
 
+  <script src="pages-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

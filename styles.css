@@ -2848,3 +2848,183 @@ ul {
     text-align: center;
   }
 }
+
+
+/* ==========================================================================
+   MEGA DROPDOWNS & 137-PAGE HUB DIRECTORIES
+   ========================================================================== */
+.mega-menu {
+  min-width: 560px;
+  max-width: 720px;
+  max-height: 76vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  left: 50%;
+  transform: translate(-50%, 8px);
+}
+
+.has-dropdown:hover .mega-menu {
+  transform: translate(-50%, 0);
+}
+
+.mega-two-col {
+  min-width: 480px;
+}
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mega-two-col .mega-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mega-col h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--saffron-deep);
+  padding: 0 8px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.22);
+}
+
+.mega-col a {
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  border-radius: 7px;
+  line-height: 1.3;
+}
+
+.mega-view-all {
+  margin-top: 8px;
+  color: var(--green) !important;
+  font-weight: 700 !important;
+}
+
+/* Hub Directory Sections (Services, Destinations, Packages, Tirumala, Blog) */
+.hub-search-bar {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+.hub-search-bar i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--saffron-deep);
+}
+
+.hub-search-bar input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px 0 44px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(245, 158, 11, 0.35);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-search-bar input:focus {
+  outline: none;
+  border-color: var(--saffron);
+}
+
+.hub-group-block {
+  margin-bottom: 38px;
+}
+
+.hub-group-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-count-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #fff3d6;
+  color: #b45309;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.hub-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hub-link-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(245, 158, 11, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
+}
+
+.hub-link-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--saffron);
+  box-shadow: var(--shadow-md);
+}
+
+.hub-link-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.hub-link-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.hub-link-price {
+  font-weight: 800;
+  color: var(--saffron-deep);
+}
+
+.hub-link-arrow {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .hub-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .hub-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
