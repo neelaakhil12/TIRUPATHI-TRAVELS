@@ -3247,3 +3247,132 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   HOME PAGE A-TO-Z LIVE SITE SECTIONS (Styled in Saffron-Green-Gold Theme)
+   ========================================================================== */
+.home-alt-section {
+  padding: 40px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbf5 100%);
+}
+
+.home-cream-section {
+  padding: 40px 0;
+  background: radial-gradient(ellipse at 50% 25%, #ffffff 0%, #fffaf0 58%, #fff0d1 100%);
+}
+
+.home-directory-block {
+  margin-top: 26px;
+}
+
+.home-sublabel {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-sublabel i {
+  color: var(--saffron-deep);
+}
+
+.home-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-pill-link {
+  background: #ffffff;
+  border: 1.5px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 3px 10px rgba(20, 39, 84, 0.05);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  max-width: 100%;
+}
+
+.home-pill-link i {
+  color: var(--saffron-deep);
+  font-size: 0.74rem;
+}
+
+.home-pill-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--saffron);
+  background: #fff6e5;
+  color: var(--saffron-deep);
+}
+
+.home-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.home-plan-card {
+  background: linear-gradient(135deg, #0e5a24 0%, #16803c 65%, #1f9d4a 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-plan-card i {
+  font-size: 1.45rem;
+  color: #fde047;
+}
+
+.home-plan-card strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.home-plan-card span {
+  font-size: 0.74rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .home-plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .home-alt-section,
+  .home-cream-section {
+    padding: 28px 0;
+  }
+
+  .home-pill-link {
+    font-size: 0.76rem;
+    padding: 7px 12px;
+  }
+}

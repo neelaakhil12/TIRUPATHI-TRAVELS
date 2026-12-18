@@ -23,9 +23,9 @@
           <span class="top-icon-circle"><i class="fa-solid fa-phone"></i></span>
           <span>+91 86886 24758</span>
         </a>
-        <a href="mailto:info@tirupatibalajitourstravels.com" class="top-link">
+        <a href="mailto:taxi@tirupatibalajitourstravels.com" class="top-link">
           <span class="top-icon-circle"><i class="fa-solid fa-envelope"></i></span>
-          <span>info@tirupatibalajitourstravels.com</span>
+          <span>taxi@tirupatibalajitourstravels.com</span>
         </a>
       </div>
     </div>
@@ -492,10 +492,24 @@
 
         <div class="view-all-wrap">
           <a href="/trip" data-route="/trip" class="btn btn-outline-warm">
-            <span>View All Tour Packages</span>
+            <span>View All 26 Tour Packages</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
+
+        <!-- Complete A-to-Z Tour Packages Strip (populated from TIRUPATI_CATALOG) -->
+        <div class="home-directory-block" id="homeAllToursBlock"></div>
+      </div>
+    </section>
+
+    <!-- TIRUPATI BALAJI DARSHAN & TIRUMALA INFO (Live Site Section) -->
+    <section class="home-alt-section" id="homeDarshanSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Tirupati Balaji Darshan Packages &amp; Tirumala Guide</h2>
+          <p class="section-subtitle">Complete Darshan types, TTD guidelines &amp; private AC cab packages for Tirumala Seven Hills</p>
+        </div>
+        <div id="homeDarshanGrid"></div>
       </div>
     </section>
 
@@ -537,12 +551,12 @@
         </div>
 
         <div class="vehicles-grid">
-          <button type="button" class="vehicle-card" data-select-vehicle="Sedan (4 Seater)" data-vehicle-rate="₹12/km">
+          <button type="button" class="vehicle-card" data-select-vehicle="Etios / Sedan (4 Seater)" data-vehicle-rate="₹12/km">
             <div class="vehicle-img-wrap">
-              <img src="assets/car-sedan.jpg" alt="Sedan 4 Seater Taxi" loading="lazy" />
+              <img src="assets/car-sedan.jpg" alt="Etios Sedan 4 Seater Taxi" loading="lazy" />
             </div>
-            <h3>Sedan</h3>
-            <p>4 Seater</p>
+            <h3>Etios / Sedan</h3>
+            <p>4 Seater • ₹12/km</p>
             <span class="vehicle-hover-tag">Book Sedan →</span>
           </button>
 
@@ -551,7 +565,7 @@
               <img src="assets/car-ertiga.jpg" alt="Ertiga 6 Seater Taxi" loading="lazy" />
             </div>
             <h3>Ertiga</h3>
-            <p>6 Seater</p>
+            <p>6 Seater • ₹16/km</p>
             <span class="vehicle-hover-tag">Book Ertiga →</span>
           </button>
 
@@ -560,19 +574,77 @@
               <img src="assets/car-innova.jpg" alt="Innova Crysta 7 Seater Taxi" loading="lazy" />
             </div>
             <h3>Innova Crysta</h3>
-            <p>7 Seater</p>
+            <p>7 Seater • ₹19/km</p>
             <span class="vehicle-hover-tag">Book Crysta →</span>
           </button>
 
-          <button type="button" class="vehicle-card" data-select-vehicle="Tempo Traveller (12 - 16 Seater)" data-vehicle-rate="₹26/km">
+          <button type="button" class="vehicle-card" data-select-vehicle="Tempo Traveller (12 - 20 Seater)" data-vehicle-rate="₹26/km">
             <div class="vehicle-img-wrap">
-              <img src="assets/car-tempo.jpg" alt="Tempo Traveller 12 to 16 Seater" loading="lazy" />
+              <img src="assets/car-tempo.jpg" alt="Tempo Traveller 12 to 20 Seater" loading="lazy" />
             </div>
             <h3>Tempo Traveller</h3>
-            <p>12 – 16 Seater</p>
+            <p>12 – 20 Seater • ₹26/km</p>
             <span class="vehicle-hover-tag">Book Tempo →</span>
           </button>
         </div>
+
+        <!-- Complete 11-Vehicle Fleet Strip (Tempo 12/17/20, Urbania 12/16, Bus 27/40/50) -->
+        <div class="home-directory-block" id="homeFullFleetBlock"></div>
+      </div>
+    </section>
+
+    <!-- TAXI PACKAGES STARTING FROM TIRUPATI (All 12 Cab Routes) -->
+    <section class="home-alt-section" id="homeCabRoutesSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Taxi Packages Starting From Tirupati</h2>
+          <p class="section-subtitle">Direct AC cabs from Tirupati to famous temples &amp; South Indian cities</p>
+        </div>
+        <div id="homeCabRoutesGrid"></div>
+      </div>
+    </section>
+
+    <!-- EXPLORE OUR PREMIUM SERVICES (All 10 Service Packages) + TAXI RENTALS -->
+    <section class="home-cream-section" id="homeServicesSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Explore Our Premium Services &amp; Taxi Rentals</h2>
+          <p class="section-subtitle">Local, Outstation, Airport, Corporate, Wedding, Urbania &amp; Bus Rental packages in Tirupati</p>
+        </div>
+        <div id="homeServicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- DARSHAN PACKAGES FROM OTHER LOCATIONS (All 16 Cities) -->
+    <section class="home-alt-section" id="homeCitiesSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Darshan Packages From Other Locations</h2>
+          <p class="section-subtitle">Hassle-free Tirupati Balaji tour packages from 16 major Indian cities &amp; states</p>
+        </div>
+        <div id="homeCitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- INDIA'S TOP PILGRIM DESTINATIONS (20) & PICK YOUR PERFECT PLAN (5) -->
+    <section class="home-cream-section" id="homeDestinationsSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">India's Top Pilgrim Destinations &amp; Plans</h2>
+          <p class="section-subtitle">Pick your perfect pilgrimage, beach, or heritage plan from Tirupati</p>
+        </div>
+        <div id="homeDestinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- UPDATED NEWS AND BLOG FROM TRAVELERS -->
+    <section class="home-alt-section" id="homeBlogSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Updated News And Blog From Travelers</h2>
+          <p class="section-subtitle">Latest Tirupati Darshan updates, route guides &amp; taxi tips</p>
+        </div>
+        <div id="homeBlogGrid"></div>
       </div>
     </section>
 
@@ -1172,7 +1244,7 @@
               <span class="info-card-icon"><i class="fa-solid fa-envelope"></i></span>
               <div>
                 <h3>Email Us</h3>
-                <p><a href="mailto:info@tirupatibalajitourstravels.com"><strong>info@tirupatibalajitourstravels.com</strong></a></p>
+                <p><a href="mailto:taxi@tirupatibalajitourstravels.com"><strong>taxi@tirupatibalajitourstravels.com</strong></a></p>
                 <small>For group &amp; corporate tour quotations</small>
               </div>
             </div>
@@ -1306,7 +1378,7 @@
         <h3>Contact Us</h3>
         <ul class="contact-list">
           <li><i class="fa-solid fa-phone"></i> <a href="tel:+918688624758">+91 86886 24758</a></li>
-          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@tirupatibalajitourstravels.com">info@tirupatibalajitourstravels.com</a></li>
+          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:taxi@tirupatibalajitourstravels.com">taxi@tirupatibalajitourstravels.com</a></li>
           <li><i class="fa-solid fa-location-dot"></i> <span>Tirupati, Andhra Pradesh - 517501</span></li>
         </ul>
         <div class="social-links">

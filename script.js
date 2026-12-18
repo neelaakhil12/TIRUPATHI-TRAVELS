@@ -82,6 +82,169 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ]);
 
+  // ==================== POPULATE HOME PAGE A-TO-Z LIVE SITE SECTIONS ====================
+  function populateHomeSections() {
+    // 1. All 26 Temple Tour Packages directory pills right below the 4 hero package cards
+    const allToursEl = document.getElementById('homeAllToursBlock');
+    if (allToursEl) {
+      allToursEl.innerHTML = `
+        <h3 class="home-sublabel"><i class="fa-solid fa-gopuram"></i> All 26 Popular Temple Tour Packages from Tirupati</h3>
+        <div class="home-pill-grid">
+          ${G.TOUR_PACKAGES.map((p) => `<a href="${p.slug}" data-route="${p.slug}" class="home-pill-link"><i class="fa-solid fa-arrow-right"></i><span>${p.name} (${p.price})</span></a>`).join('')}
+        </div>`;
+    }
+
+    // 2. Tirupati Balaji Darshan Packages & All 19 Tirumala Darshan Types
+    const darshanEl = document.getElementById('homeDarshanGrid');
+    if (darshanEl) {
+      darshanEl.innerHTML = `
+        <div class="hub-cards-grid" style="margin-bottom:20px;">
+          <a href="/tour/1-day-tirupati-balaji-darshan-package-from-tirupati" data-route="/tour/1-day-tirupati-balaji-darshan-package-from-tirupati" class="hub-link-card">
+            <h3>1 Day Tirupati Balaji Darshan Package</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">From ₹3,500</span><span class="hub-link-arrow">View Itinerary →</span></div>
+          </a>
+          <a href="/tour/2-days-tirupati-darshan-package-from-tirupati" data-route="/tour/2-days-tirupati-darshan-package-from-tirupati" class="hub-link-card">
+            <h3>2 Days Tirupati Balaji Darshan Package</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">From ₹6,200</span><span class="hub-link-arrow">View Itinerary →</span></div>
+          </a>
+          <a href="/tirumala/srivani-darshan" data-route="/tirumala/srivani-darshan" class="hub-link-card">
+            <h3>Srivani Trust VIP Break Darshan</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">VIP Guide</span><span class="hub-link-arrow">Open Guide →</span></div>
+          </a>
+          <a href="/tirumala/seegrah-darshan" data-route="/tirumala/seegrah-darshan" class="hub-link-card">
+            <h3>₹300 Special Entry (Seegrah) Darshan</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">SED Guide</span><span class="hub-link-arrow">Open Guide →</span></div>
+          </a>
+        </div>
+        <h3 class="home-sublabel"><i class="fa-solid fa-om"></i> Complete Tirumala &amp; Darshan Info (19 Guides)</h3>
+        <div class="home-pill-grid">
+          ${G.DARSHAN_INFO.map((d) => `<a href="${d.slug}" data-route="${d.slug}" class="home-pill-link"><i class="fa-solid fa-om"></i><span>${d.name}</span></a>`).join('')}
+        </div>`;
+    }
+
+    // 3. Complete 11-Vehicle Fleet Strip (Etios, Ertiga, Innova Crysta, Tempo 12/17/20, Urbania 12/16, Bus 27/40/50)
+    const fleetEl = document.getElementById('homeFullFleetBlock');
+    if (fleetEl) {
+      const extraFleet = [
+        { name: 'Tempo 12 Seater', route: '/tempo-traveller-rental-in-tirupati', price: '₹26/km' },
+        { name: 'Tempo 17 Seater', route: '/tempo-traveller-rental-in-tirupati', price: '₹28/km' },
+        { name: 'Tempo 20 Seater', route: '/tempo-traveller-rental-in-tirupati', price: '₹30/km' },
+        { name: 'Urbania 12 Seater', route: '/urbania-traveller-rental-in-tirupati', price: '₹32/km' },
+        { name: 'Urbania 16 Seater', route: '/urbania-traveller-rental-in-tirupati', price: '₹35/km' },
+        { name: 'Bus 27 Seater', route: '/bus-rental-in-tirupati', price: '₹42/km' },
+        { name: 'Bus 40 Seater', route: '/bus-rental-in-tirupati', price: '₹48/km' },
+        { name: 'Bus 50 Seater', route: '/bus-rental-in-tirupati', price: '₹55/km' },
+        { name: 'Innova Crysta Rental', route: '/innova-crysta-rental-in-tirupati', price: '₹19/km' },
+        { name: 'Car for Rent (Day Rentals)', route: '/car-for-rent-in-tirupati-day-rentals', price: '₹1,800/day' }
+      ];
+      fleetEl.innerHTML = `
+        <h3 class="home-sublabel"><i class="fa-solid fa-bus"></i> Group Fleet: Tempo Traveller, Force Urbania &amp; Luxury Buses</h3>
+        <div class="home-pill-grid">
+          ${extraFleet.map((f) => `<a href="${f.route}" data-route="${f.route}" class="home-pill-link"><i class="fa-solid fa-car-side"></i><span>${f.name} — ${f.price}</span></a>`).join('')}
+        </div>`;
+    }
+
+    // 4. All 12 Tirupati Cab Routes
+    const cabRoutesEl = document.getElementById('homeCabRoutesGrid');
+    if (cabRoutesEl) {
+      cabRoutesEl.innerHTML = `<div class="hub-cards-grid">${G.CAB_ROUTES.map(
+        (r) => `
+          <a href="${r.slug}" data-route="${r.slug}" class="hub-link-card">
+            <h3>${r.name} Taxi</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">${r.dist} • ${r.price}</span><span class="hub-link-arrow">Book →</span></div>
+          </a>`
+      ).join('')}</div>`;
+    }
+
+    // 5. All 10 Service Packages + 9 Taxi Rentals + 10 SEO Guides
+    const servicesEl = document.getElementById('homeServicesGrid');
+    if (servicesEl) {
+      servicesEl.innerHTML = `
+        <div class="hub-cards-grid" style="margin-bottom:20px;">
+          ${G.SERVICE_PACKAGES.map(
+            (s) => `
+            <a href="${s.slug}" data-route="${s.slug}" class="hub-link-card">
+              <h3>${s.name}</h3>
+              <div class="hub-link-meta"><span class="hub-link-price">${s.price}</span><span class="hub-link-arrow">Explore →</span></div>
+            </a>`
+          ).join('')}
+        </div>
+        <h3 class="home-sublabel"><i class="fa-solid fa-taxi"></i> Premium Taxi &amp; Vehicle Rental Services in Tirupati</h3>
+        <div class="home-pill-grid">
+          ${G.TAXI_RENTALS.concat(G.SEO_PAGES).map((t) => `<a href="${t.slug}" data-route="${t.slug}" class="home-pill-link"><i class="fa-solid fa-check"></i><span>${t.name}</span></a>`).join('')}
+        </div>`;
+    }
+
+    // 6. All 16 City to Tirupati Packages
+    const citiesEl = document.getElementById('homeCitiesGrid');
+    if (citiesEl) {
+      citiesEl.innerHTML = `<div class="hub-cards-grid">${G.CITY_TO_TIRUPATI.map(
+        (c) => `
+          <a href="${c.slug}" data-route="${c.slug}" class="hub-link-card">
+            <h3>${c.city} to Tirupati</h3>
+            <div class="hub-link-meta"><span class="hub-link-price">${c.price}</span><span class="hub-link-arrow">Package →</span></div>
+          </a>`
+      ).join('')}</div>`;
+    }
+
+    // 7. Pick Your Perfect Plan (5) + All 20 Destinations
+    const destEl = document.getElementById('homeDestinationsGrid');
+    if (destEl) {
+      const plans = [
+        { name: 'Balaji Darshan Packages', slug: '/services/balaji-darshan-packages', icon: 'fa-gopuram' },
+        { name: 'Beach Packages', slug: '/tour/beach', icon: 'fa-umbrella-beach' },
+        { name: 'Heritage Tour Packages', slug: '/places/heritage-tour-packages', icon: 'fa-landmark' },
+        { name: 'Taxi Packages', slug: '/services', icon: 'fa-taxi' },
+        { name: 'Temple Tour Packages', slug: '/places/temple-tour-packages', icon: 'fa-om' }
+      ];
+      destEl.innerHTML = `
+        <div class="home-plan-grid">
+          ${plans
+            .map(
+              (p) => `
+            <a href="${p.slug}" data-route="${p.slug}" class="home-plan-card">
+              <i class="fa-solid ${p.icon}"></i>
+              <strong>${p.name}</strong>
+              <span>Explore Plan →</span>
+            </a>`
+            )
+            .join('')}
+        </div>
+        <h3 class="home-sublabel"><i class="fa-solid fa-map-location-dot"></i> All 20 Pilgrim &amp; Tourist Destinations</h3>
+        <div class="home-pill-grid">
+          ${G.DESTINATIONS.map((d) => `<a href="${d.slug}" data-route="${d.slug}" class="home-pill-link"><i class="fa-solid fa-location-dot"></i><span>${d.name} (${d.dist})</span></a>`).join('')}
+        </div>`;
+    }
+
+    // 8. Updated News And Blog From Travelers
+    const blogEl = document.getElementById('homeBlogGrid');
+    if (blogEl) {
+      const featuredPosts = [
+        { title: 'Pancha Bhoota Lingas: Complete Guide to Shiva’s Five Element Temples', slug: '/pancha-bhoota-lingas', img: 'assets/pkg-pancha-linga.jpg', tag: 'Pilgrimage Guide' },
+        { title: 'Innova Crysta Rental in Tirupati with Driver: Rates, Routes & Booking', slug: '/innova-crysta-rental-in-tirupati', img: 'assets/car-innova.jpg', tag: 'Fleet Guide' },
+        { title: 'Tirupati VIP Break Darshan: Srivani Ticket Booking, Cost & Timings', slug: '/tirupati-vip-break-darshan', img: 'assets/hero-tirupati.jpg', tag: 'Darshan Guide' },
+        { title: 'Wedding Bus Rental in Tirupati: Complete Group Booking Guide', slug: '/wedding-bus-rental-in-tirupati', img: 'assets/car-tempo.jpg', tag: 'Group Travel' },
+        { title: 'Tirupati Airport Taxi: Pickup & Drop Guide (Renigunta - TIR)', slug: '/tirupati-airport-taxi-pickup-drop-guide', img: 'assets/car-ertiga.jpg', tag: 'Airport Guide' },
+        { title: 'Local Packages in Tirupati Guide: Cover Top Temples in 1 Day', slug: '/local-packages-in-tirupati-guide', img: 'assets/pkg-tirupati.jpg', tag: 'Local Sightseeing' }
+      ];
+      blogEl.innerHTML = `<div class="blog-grid" style="margin-top:0;">${featuredPosts
+        .map(
+          (b) => `
+          <article class="blog-card">
+            <img src="${b.img}" alt="${b.title}" loading="lazy" />
+            <div class="blog-body">
+              <span class="blog-tag">${b.tag}</span>
+              <h3>${b.title}</h3>
+              <a href="${b.slug}" data-route="${b.slug}" class="blog-read-link">Read Full Guide <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>`
+        )
+        .join('')}</div>`;
+    }
+  }
+
+  populateHomeSections();
+
   // ==================== HUB & DETAIL PAGE RENDERERS ====================
   const pageViews = document.querySelectorAll('.page-view[data-page]');
   const subPageView = document.getElementById('subPageView');
