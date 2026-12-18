@@ -6,17 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '918688624758';
   const CATALOG = window.TIRUPATI_CATALOG;
   const ALL_PAGES = CATALOG.ALL_PAGES;
+  const ALIASES = CATALOG.ROUTE_ALIASES;
   const G = CATALOG.GROUPS;
-
-  // Backward-compatible route aliases
-  const ALIASES = {
-    '/': '/home',
-    '/index.html': '/home',
-    '/contact': '/contact-us',
-    '/taxi-services': '/services',
-    '/tour-packages': '/all-trips-packages',
-    '/darshan-guide': '/tirumala'
-  };
 
   // ==================== BUILD MEGA DROPDOWNS FROM CATALOG ====================
   function buildMegaMenu(containerId, columns) {
@@ -36,17 +27,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   buildMegaMenu('megaTaxiServices', [
     {
-      title: 'Taxi & Vehicle Rental (8)',
-      items: G.TAXI_RENTALS.map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+      title: 'Taxi & Vehicle Rental (9)',
+      items: G.TAXI_RENTALS.map((x) => ({ name: x.name, slug: x.slug }))
     },
     {
       title: 'Tirupati Cab Routes (12)',
-      items: G.CAB_ROUTES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      items: G.CAB_ROUTES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug })),
       more: { label: 'All 12 Cab Routes', slug: '/services' }
     },
     {
       title: 'Service Packages (10)',
-      items: G.SERVICE_PACKAGES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
+      items: G.SERVICE_PACKAGES.slice(0, 8).map((x) => ({ name: x.name, slug: x.slug })),
       more: { label: 'All Services & Guides', slug: '/services' }
     }
   ]);
@@ -54,13 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
   buildMegaMenu('megaTourPackages', [
     {
       title: 'Popular Temple Tours (26)',
-      items: G.TOUR_PACKAGES.slice(0, 9).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
-      more: { label: 'View All 26 Packages', slug: '/all-trips-packages' }
+      items: G.TOUR_PACKAGES.slice(0, 9).map((x) => ({ name: x.name, slug: x.slug })),
+      more: { label: 'View All 26 Packages', slug: '/trip' }
     },
     {
       title: 'City to Tirupati (16)',
-      items: G.CITY_TO_TIRUPATI.slice(0, 9).map((x) => ({ name: `${x.city} to Tirupati`, slug: `/${x.city.toLowerCase()}-to-tirupati` })),
-      more: { label: 'All 16 Cities', slug: '/all-trips-packages' }
+      items: G.CITY_TO_TIRUPATI.slice(0, 9).map((x) => ({ name: `${x.city} to Tirupati`, slug: x.slug })),
+      more: { label: 'All 16 Cities', slug: '/trip' }
     },
     {
       title: 'Package Categories (6)',
@@ -71,23 +62,23 @@ document.addEventListener('DOMContentLoaded', () => {
   buildMegaMenu('megaDestinations', [
     {
       title: 'Andhra & Tamil Nadu',
-      items: G.DESTINATIONS.slice(0, 10).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+      items: G.DESTINATIONS.slice(0, 10).map((x) => ({ name: x.name, slug: x.slug }))
     },
     {
       title: 'South India & Kerala',
-      items: G.DESTINATIONS.slice(10, 20).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) })),
-      more: { label: 'All 20 Destinations', slug: '/all-destinations' }
+      items: G.DESTINATIONS.slice(10, 20).map((x) => ({ name: x.name, slug: x.slug })),
+      more: { label: 'All 20 Destinations', slug: '/places' }
     }
   ]);
 
   buildMegaMenu('megaDarshan', [
     {
       title: 'Free & Privilege Darshans',
-      items: G.DARSHAN_INFO.slice(0, 9).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+      items: G.DARSHAN_INFO.slice(0, 10).map((x) => ({ name: x.name, slug: x.slug }))
     },
     {
       title: 'Special Darshans & Sevas',
-      items: G.DARSHAN_INFO.slice(9, 18).map((x) => ({ name: x.name, slug: x.slug || CATALOG.slugify(x.name) }))
+      items: G.DARSHAN_INFO.slice(10, 19).map((x) => ({ name: x.name, slug: x.slug }))
     }
   ]);
 
@@ -130,31 +121,31 @@ document.addEventListener('DOMContentLoaded', () => {
         renderHubGroup('Tirupati Cab Routes', G.CAB_ROUTES) +
         renderHubGroup('Service Packages', G.SERVICE_PACKAGES) +
         renderHubGroup('Tirupati Local & SEO Guides', G.SEO_PAGES);
-    } else if (slug === '/destinations' || slug === '/all-destinations') {
+    } else if (slug === '/destinations' || slug === '/places') {
       groupsHtml =
         renderHubGroup('All 20 Pilgrimage & Sightseeing Destinations', G.DESTINATIONS) +
         renderHubGroup('Direct Cab Routes from Tirupati', G.CAB_ROUTES);
     } else if (
-      slug === '/all-trips-packages' ||
-      slug === '/temple-tour-packages' ||
-      slug === '/beach-packages' ||
-      slug === '/heritage-tour-packages' ||
-      slug === '/all-activities'
+      slug === '/trip' ||
+      slug === '/places/temple-tour-packages' ||
+      slug === '/tour/beach' ||
+      slug === '/places/heritage-tour-packages' ||
+      slug === '/activities'
     ) {
       let filteredTours = G.TOUR_PACKAGES;
-      if (slug === '/beach-packages') {
+      if (slug === '/tour/beach') {
         filteredTours = G.TOUR_PACKAGES.filter((p) => /pondicherry|mahabalipuram|south india|tamil nadu/i.test(p.name));
-      } else if (slug === '/heritage-tour-packages') {
+      } else if (slug === '/places/heritage-tour-packages') {
         filteredTours = G.TOUR_PACKAGES.filter((p) => /kanchipuram|mahabalipuram|madurai|tamil nadu|south india|pancha/i.test(p.name));
       }
       groupsHtml =
         renderHubGroup(`${pageObj.title}`, filteredTours) +
-        renderHubGroup('City to Tirupati Packages', G.CITY_TO_TIRUPATI.map((c) => ({ name: `${c.city} to Tirupati`, slug: `/${c.city.toLowerCase()}-to-tirupati`, price: c.price }))) +
+        renderHubGroup('City to Tirupati Packages', G.CITY_TO_TIRUPATI.map((c) => ({ name: `${c.city} to Tirupati`, slug: c.slug, price: c.price }))) +
         renderHubGroup('Service Packages', G.SERVICE_PACKAGES) +
         renderHubGroup('Browse by Category', G.LISTING_CATEGORIES);
     } else if (slug === '/tirumala') {
       groupsHtml =
-        renderHubGroup('Tirumala & Darshan Info Guide (18 Pages)', G.DARSHAN_INFO) +
+        renderHubGroup('Tirumala & Darshan Info Guide (19 Pages)', G.DARSHAN_INFO) +
         renderHubGroup('Popular Tirupati Darshan Packages', G.TOUR_PACKAGES.slice(0, 6));
     } else if (slug === '/blog') {
       groupsHtml =
@@ -207,12 +198,27 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((item) => `<li><i class="fa-solid fa-circle-check"></i><span>${item}</span></li>`)
       .join('');
 
-    // Build 5 smart related pages from the same category
     const sameCat = Object.values(ALL_PAGES)
       .filter((p) => p.category === data.category && p.slug !== data.slug)
-      .slice(0, 5);
+      .slice(0, 6);
     const relatedHtml = sameCat
       .map((r) => `<a href="${r.slug}" data-route="${r.slug}"><span>${r.name}</span><i class="fa-solid fa-arrow-right"></i></a>`)
+      .join('');
+
+    const factsHtml = data.facts
+      ? `<div class="facts-strip">${data.facts
+          .map((f) => `<div class="fact-box"><small>${f.label}</small><strong>${f.value}</strong></div>`)
+          .join('')}</div>`
+      : '';
+
+    const isPolicy = data.type === 'policy';
+    const faqs = data.faqs || [
+      { q: `How do I book ${data.name}?`, a: 'Click Book Now or WhatsApp +91 86886 24758 with your travel date, passenger count & pickup point for instant confirmation.' },
+      { q: 'Are your vehicles AC and well-maintained?', a: 'Yes! Every Sedan, Ertiga, Innova Crysta, Tempo Traveller, Urbania & Bus is sanitized, AC-equipped, and driven by experienced pilgrimage chauffeurs.' },
+      { q: 'Is pricing transparent with no hidden charges?', a: '100% transparent! You receive complete fare, driver batta & toll details upfront before confirming.' }
+    ];
+    const faqsHtml = faqs
+      .map((f, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}><summary>${f.q}</summary><p>${f.a}</p></details>`)
       .join('');
 
     subPageView.innerHTML = `
@@ -232,11 +238,27 @@ document.addEventListener('DOMContentLoaded', () => {
       <section class="inner-section">
         <div class="container subpage-grid">
           <div>
+            ${factsHtml}
+
             <div class="subpage-card">
               <img src="${data.image || 'assets/hero-tirupati.jpg'}" alt="${data.title}" class="subpage-hero-img" />
               <h2>${data.highlightsTitle || 'Overview & Highlights'}</h2>
               <ul class="subpage-list">${highlightsHtml}</ul>
             </div>
+
+            ${
+              !isPolicy
+                ? `<div class="subpage-card">
+                    <h2>From Booking to Return — Your Journey Made Easy</h2>
+                    <div class="process-steps-grid">
+                      <div class="process-step"><span class="step-num">1</span><h4>Book a Car</h4><p>Share date &amp; route on WhatsApp or Call</p></div>
+                      <div class="process-step"><span class="step-num">2</span><h4>Get Vehicle</h4><p>Clean AC cab arrives at your doorstep</p></div>
+                      <div class="process-step"><span class="step-num">3</span><h4>Enjoy Trip</h4><p>Hassle-free darshan &amp; sightseeing</p></div>
+                      <div class="process-step"><span class="step-num">4</span><h4>Return Back</h4><p>Safe, punctual drop-off with transparent bill</p></div>
+                    </div>
+                  </div>`
+                : ''
+            }
 
             ${
               tableRowsHtml
@@ -248,6 +270,37 @@ document.addEventListener('DOMContentLoaded', () => {
                         <tbody>${tableRowsHtml}</tbody>
                       </table>
                     </div>
+                  </div>`
+                : ''
+            }
+
+            ${
+              !isPolicy
+                ? `<div class="subpage-card">
+                    <h2>Meet Our Awesome Fleet</h2>
+                    <div class="mini-fleet-grid">
+                      <button type="button" class="mini-fleet-card" data-select-vehicle="Sedan (4 Seater)" data-vehicle-rate="₹12/km"><img src="assets/car-sedan.jpg" alt="Sedan" /><strong>Etios / Dzire</strong><span>4 Seater • ₹12/km</span></button>
+                      <button type="button" class="mini-fleet-card" data-select-vehicle="Ertiga (6 Seater)" data-vehicle-rate="₹16/km"><img src="assets/car-ertiga.jpg" alt="Ertiga" /><strong>Maruti Ertiga</strong><span>6 Seater • ₹16/km</span></button>
+                      <button type="button" class="mini-fleet-card" data-select-vehicle="Innova Crysta (7 Seater)" data-vehicle-rate="₹19/km"><img src="assets/car-innova.jpg" alt="Innova Crysta" /><strong>Innova Crysta</strong><span>7 Seater • ₹19/km</span></button>
+                      <button type="button" class="mini-fleet-card" data-select-vehicle="Tempo Traveller (12 - 16 Seater)" data-vehicle-rate="₹26/km"><img src="assets/car-tempo.jpg" alt="Tempo Traveller" /><strong>Tempo / Urbania</strong><span>12–17S • ₹26/km</span></button>
+                    </div>
+                  </div>
+
+                  <div class="subpage-card">
+                    <h2>Why Choose Tirupati Balaji Tours &amp; Travels</h2>
+                    <div class="why-choose-grid">
+                      <div class="why-card"><i class="fa-solid fa-couch"></i><h4>Comfort &amp; Luxury</h4><p>Well-cushioned AC vehicles ideal for families &amp; seniors.</p></div>
+                      <div class="why-card"><i class="fa-solid fa-user-tie"></i><h4>Experienced Drivers</h4><p>Polite, multi-lingual Tirumala ghat-road specialists.</p></div>
+                      <div class="why-card"><i class="fa-solid fa-indian-rupee-sign"></i><h4>Transparent Pricing</h4><p>Clear fares upfront with zero hidden charges.</p></div>
+                      <div class="why-card"><i class="fa-solid fa-headset"></i><h4>24/7 Support</h4><p>Live Tirupati travel desk assistance around the clock.</p></div>
+                      <div class="why-card"><i class="fa-solid fa-route"></i><h4>Customizable Packages</h4><p>Flexible timings &amp; stopovers tailored to your plan.</p></div>
+                      <div class="why-card"><i class="fa-solid fa-sparkles"></i><h4>Hygienic Fleet</h4><p>Clean, sanitized interiors inspected before every trip.</p></div>
+                    </div>
+                  </div>
+
+                  <div class="subpage-card">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">${faqsHtml}</div>
                   </div>`
                 : ''
             }
@@ -299,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (s === '/contact-us') return '/contact-us';
     if (s === '/blog' || pageObj.category === 'Blog') return '/blog';
     if (s === '/tirumala' || pageObj.category === 'Tirumala & Darshan Info') return '/tirumala';
-    if (s === '/destinations' || s === '/all-destinations' || pageObj.category === 'Destinations') return '/destinations';
+    if (s === '/destinations' || s === '/places' || pageObj.category === 'Destinations') return '/places';
     if (
       s === '/services' ||
       pageObj.category === 'Tirupati Cab Routes' ||
@@ -309,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ) {
       return '/services';
     }
-    return '/all-trips-packages';
+    return '/trip';
   }
 
   function renderRoute(route, { push = false, replace = false } = {}) {

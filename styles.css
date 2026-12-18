@@ -3028,3 +3028,222 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   RICH LIVE-SITE DETAIL SECTIONS (Facts, 4-Step Process, Why Choose Us, FAQs)
+   ========================================================================== */
+.facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.fact-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  border: 1.5px solid rgba(245, 158, 11, 0.24);
+  box-shadow: var(--shadow-sm);
+}
+
+.fact-box small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.fact-box strong {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.process-step {
+  background: linear-gradient(180deg, #fffdf8 0%, #fff4dc 100%);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9d1c, #ea580c);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.process-step h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.process-step p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.why-card {
+  background: #f8fcf7;
+  border: 1px solid rgba(22, 128, 60, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.why-card i {
+  color: var(--saffron-deep);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.why-card h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.why-card p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.mini-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mini-fleet-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 128, 60, 0.16);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mini-fleet-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--saffron);
+}
+
+.mini-fleet-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.mini-fleet-card strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--navy);
+}
+
+.mini-fleet-card span {
+  font-size: 0.72rem;
+  color: var(--saffron-deep);
+  font-weight: 700;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-item {
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 12px;
+  background: #fffcf6;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--saffron-deep);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  padding: 0 16px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .facts-strip,
+  .process-steps-grid,
+  .mini-fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+  }
+}
