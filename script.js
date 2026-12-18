@@ -84,14 +84,101 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==================== POPULATE HOME PAGE A-TO-Z LIVE SITE SECTIONS ====================
   function populateHomeSections() {
-    // 1. All 26 Temple Tour Packages directory pills right below the 4 hero package cards
+    // 1. All 24 Rich Live-Matched Tour Package Cards (with Route, Itinerary, Multi-Vehicle Prices, Inclusions & Call/WhatsApp/Details)
     const allToursEl = document.getElementById('homeAllToursBlock');
-    if (allToursEl) {
-      allToursEl.innerHTML = `
-        <h3 class="home-sublabel"><i class="fa-solid fa-gopuram"></i> All 26 Popular Temple Tour Packages from Tirupati</h3>
-        <div class="home-pill-grid">
-          ${G.TOUR_PACKAGES.map((p) => `<a href="${p.slug}" data-route="${p.slug}" class="home-pill-link"><i class="fa-solid fa-arrow-right"></i><span>${p.name} (${p.price})</span></a>`).join('')}
-        </div>`;
+    const richCards = window.RICH_TOUR_CARDS || [];
+    if (allToursEl && richCards.length) {
+      let currentFilter = 'all';
+      let showAll = false;
+
+      function getDaysNum(d) {
+        const m = String(d || '').match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 1;
+      }
+
+      function renderRichCards() {
+        const filtered = richCards.filter((c) => {
+          const n = getDaysNum(c.days);
+          if (currentFilter === '1') return n === 1;
+          if (currentFilter === '2') return n === 2;
+          if (currentFilter === '3-4') return n >= 3 && n <= 4;
+          if (currentFilter === '5+') return n >= 5;
+          return true;
+        });
+        const visible = showAll || currentFilter !== 'all' ? filtered : filtered.slice(0, 6);
+
+        allToursEl.innerHTML = `
+          <div class="section-header" style="margin-top:34px;margin-bottom:18px;">
+            <h3 class="section-title" style="font-size:1.45rem;">Explore All 24 Temple Tour Packages (Detailed Rates &amp; Itineraries)</h3>
+            <p class="section-subtitle">Complete route, itinerary, vehicle-wise transparent pricing &amp; inclusions</p>
+          </div>
+          <div class="filter-pills" id="homeTourFilterBar">
+            <button type="button" class="filter-pill ${currentFilter === 'all' ? 'active' : ''}" data-tf="all">All Packages (${richCards.length})</button>
+            <button type="button" class="filter-pill ${currentFilter === '1' ? 'active' : ''}" data-tf="1">1 Day Tours</button>
+            <button type="button" class="filter-pill ${currentFilter === '2' ? 'active' : ''}" data-tf="2">2 Days Tours</button>
+            <button type="button" class="filter-pill ${currentFilter === '3-4' ? 'active' : ''}" data-tf="3-4">3 – 4 Days</button>
+            <button type="button" class="filter-pill ${currentFilter === '5+' ? 'active' : ''}" data-tf="5+">5 – 7 Days</button>
+          </div>
+          <div class="rich-tour-grid">
+            ${visible
+              .map(
+                (c) => `
+              <article class="rich-tour-card">
+                <a href="${c.slug}" data-route="${c.slug}" class="rich-tour-media">
+                  <img src="${c.img}" alt="${c.title}" loading="lazy" />
+                  <span class="rich-badge-days"><i class="fa-regular fa-calendar"></i> ${c.days}</span>
+                  <span class="rich-badge-pop">★ Most Popular</span>
+                </a>
+                <div class="rich-tour-body">
+                  <h3><a href="${c.slug}" data-route="${c.slug}">${c.title}</a></h3>
+                  ${c.route ? `<div class="rich-tour-route"><i class="fa-solid fa-route"></i> ${c.route}</div>` : ''}
+                  ${c.itinerary ? `<p class="rich-tour-itin"><strong>Itinerary:</strong> ${c.itinerary}</p>` : ''}
+                  <div class="rich-tour-prices">
+                    ${c.prices
+                      .slice(0, 4)
+                      .map((p) => `<div class="rich-price-pill"><span>🚘 ${p.vehicle}</span><strong>${p.price}</strong></div>`)
+                      .join('')}
+                  </div>
+                  ${c.inclusions ? `<div class="rich-tour-inc">${c.inclusions}</div>` : ''}
+                  <div class="rich-tour-actions">
+                    <a href="tel:+${WHATSAPP_NUMBER}" class="btn btn-outline-warm"><i class="fa-solid fa-phone"></i> Call</a>
+                    <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Namaste! I want to book ' + c.title)}" target="_blank" rel="noopener" class="btn btn-green"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    <a href="${c.slug}" data-route="${c.slug}" class="btn btn-orange">Details →</a>
+                  </div>
+                </div>
+              </article>`
+              )
+              .join('')}
+          </div>
+          ${
+            currentFilter === 'all' && filtered.length > 6
+              ? `<div class="view-all-wrap">
+                  <button type="button" class="btn btn-outline-warm" id="toggleRichToursBtn">
+                    <span>${showAll ? 'Show Fewer Packages' : `Show All ${filtered.length} Detailed Tour Packages`}</span>
+                    <i class="fa-solid ${showAll ? 'fa-arrow-up' : 'fa-arrow-down'}"></i>
+                  </button>
+                </div>`
+              : ''
+          }
+        `;
+
+        allToursEl.querySelectorAll('#homeTourFilterBar .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.getAttribute('data-tf');
+            renderRichCards();
+          });
+        });
+
+        const toggleBtn = document.getElementById('toggleRichToursBtn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            showAll = !showAll;
+            renderRichCards();
+          });
+        }
+      }
+
+      renderRichCards();
     }
 
     // 2. Tirupati Balaji Darshan Packages & All 19 Tirumala Darshan Types
@@ -352,7 +439,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function renderDetailPage(data) {
+  function renderDetailPage(rawData) {
+    // Enrich any /tour/... page with exact live Route, Itinerary, Multi-Vehicle Prices & Inclusions!
+    const liveMatch = (window.RICH_TOUR_CARDS || []).find((c) => c.slug === rawData.slug);
+    const data = liveMatch
+      ? {
+          ...rawData,
+          title: liveMatch.title,
+          price: (liveMatch.prices[0] && liveMatch.prices[0].price) || rawData.price,
+          priceNote: `${liveMatch.days} • Private AC Taxi`,
+          highlightsTitle: `${liveMatch.title} — Route, Itinerary & Inclusions`,
+          highlights: [
+            liveMatch.route ? `Route: ${liveMatch.route}` : null,
+            liveMatch.itinerary ? `Itinerary: ${liveMatch.itinerary}` : null,
+            liveMatch.inclusions ? `Inclusions & Exclusions: ${liveMatch.inclusions}` : null,
+            'Doorstep pickup & drop from Tirupati Railway Station, Airport, Bus Stand or Hotel',
+            '24/7 Tirupati Travel Expert Support (Mr. Sarath): +91 86886 24758'
+          ].filter(Boolean),
+          tableTitle: 'Vehicle & Transparent Package Prices',
+          tableHeaders: ['Vehicle Type', 'Duration', 'Package Price'],
+          tableRows: liveMatch.prices.map((p) => [p.vehicle, liveMatch.days, p.price])
+        }
+      : rawData;
+
     const tableHeadersHtml = (data.tableHeaders || []).map((h) => `<th>${h}</th>`).join('');
     const tableRowsHtml = (data.tableRows || [])
       .map((row) => `<tr>${row.map((cell, i) => `<td>${i === row.length - 1 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>`)
